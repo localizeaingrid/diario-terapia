@@ -58,6 +58,25 @@ footer b{color:var(--ink)}
 .sleep{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sleep button{flex-direction:column;height:auto;min-height:76px;padding:6px 2px;border-radius:16px;font-size:12px;gap:2px;background:var(--pan)}.sleep button span{font-size:28px;line-height:1}.sleep button.on{background:var(--c);color:#fff;border-color:var(--c)}
 .chips button.on{background:#d3eedf;border-color:#3aa57a;color:#1d5e3e}
 
+.pzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pzb{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;min-height:118px;padding:14px;border-radius:18px;background:var(--pan);gap:4px}
+.pzb b{font-size:15px;line-height:1.2}.pzb small{color:var(--mut);font-weight:400;font-size:13px;line-height:1.3}
+.pzi{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--cream);color:var(--navy)}.pzi.big{width:64px;height:64px;border-radius:20px}
+.bcirc{width:200px;height:200px;margin:18px auto;border-radius:50%;background:radial-gradient(circle,#8cc8ef,#3d9fd0);display:grid;place-items:center;color:#fff;font-size:20px;font-weight:700;animation:br 10s ease-in-out infinite}
+.bcirc.still{animation:none;transform:scale(.7)}
+@keyframes br{0%{transform:scale(.6)}40%{transform:scale(1)}100%{transform:scale(.6)}}
+.wave{position:relative;height:140px;overflow:hidden;border-radius:18px;background:linear-gradient(#e8f4fb,#cfe8f7)}
+.wave i{position:absolute;left:-50%;width:200%;height:200px;top:60px;border-radius:45%;background:#3d9fd0;opacity:.55;animation:wv 9s ease-in-out infinite}
+.wave i+i{opacity:.35;animation-duration:13s;top:70px}
+@keyframes wv{0%{transform:translateY(40px) rotate(0)}50%{transform:translateY(-30px) rotate(180deg)}100%{transform:translateY(40px) rotate(360deg)}}
+.rio{position:relative;height:120px;border-radius:18px;background:linear-gradient(90deg,#cfe8f7,#8cc8ef);overflow:hidden;margin-bottom:10px}
+.folha{position:absolute;left:-60%;top:35px;max-width:60%;background:#3aa57a;color:#fff;padding:10px 16px;border-radius:0 24px 0 24px;font-size:14px;animation:rio 9s linear forwards}
+@keyframes rio{0%{left:-60%;transform:translateY(0) rotate(-4deg)}50%{transform:translateY(14px) rotate(4deg)}100%{left:110%;transform:translateY(-6px) rotate(-3deg)}}
+.bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bingo button{min-height:78px;font-size:12px;line-height:1.2;padding:6px;border-radius:14px;font-weight:600;white-space:normal}
+.bingo button.on{background:#3aa57a;border-color:#3aa57a;color:#fff}
+@media (prefers-reduced-motion:reduce){.bcirc,.wave i,.folha{animation:none!important}}
+
 .mlv{display:flex;flex-direction:column;gap:6px}
 .mlv button{justify-content:flex-start;text-align:left;min-height:52px;border-radius:16px;border:2px solid var(--line);background:var(--pan);padding:8px 14px;font-weight:600;line-height:1.25}
 .mlv button b{display:inline-grid;place-items:center;min-width:38px;height:30px;border-radius:10px;color:#fff;font-size:15px;flex:none}
@@ -191,7 +210,7 @@ const LIB0=[
 ];
 
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-S=S||{cfg:null,diary:[],tasks:{},rpd:[],scales:[],tab:'hoje'};S.mood=S.mood||[];S.skuse=S.skuse||[];['mood','diary','rpd','scales','skuse'].forEach(k=>(S[k]=S[k]||[]).forEach(x=>{if(!x.id)x.id=Math.random().toString(36).slice(2,10)}));
+S=S||{cfg:null,diary:[],tasks:{},rpd:[],scales:[],tab:'hoje'};S.mood=S.mood||[];S.skuse=S.skuse||[];S.pausa=S.pausa||[];['mood','diary','rpd','scales','skuse','pausa'].forEach(k=>(S[k]=S[k]||[]).forEach(x=>{if(!x.id)x.id=Math.random().toString(36).slice(2,10)}));
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 let day=today(),draft=null,rpdDraft=null,flash='',mday=today(),md=null;
 /* configuração do cartão: códigos antigos não tinham "card" */
@@ -200,14 +219,14 @@ const skl=()=>(S.cfg?.skills||[]).map(s=>s.title?s:LIB0.find(x=>x.id===s.id)).fi
 const taught=()=>skl().map(s=>s.title);
 
 function tabs(){const c=S.cfg;const on=c&&card().on;
- const t=c?[...(c.mood?[['humor','Humor','activity']]:[]),...(on?[['hoje','Hoje','sun']]:[]),['jornada','Minha jornada','sprout'],['tarefas','Tarefas','square-check'],['rpd','Pensamentos','brain'],...(c.scales?.length?[['quest','Questionários','list-checks']]:[]),['hab','Habilidades','sparkles'],['enviar','Enviar','send'],['config','Código','key-round'],['ajuda','Como usar','circle-help']]:[['config','Começar','key-round'],['ajuda','Como usar','circle-help']];
+ const t=c?[...(c.mood?[['humor','Humor','activity']]:[]),...(on?[['hoje','Hoje','sun']]:[]),...(pzOn().length?[['pausa','Pausa','flower-2']]:[]),['jornada','Minha jornada','sprout'],['tarefas','Tarefas','square-check'],['rpd','Pensamentos','brain'],...(c.scales?.length?[['quest','Questionários','list-checks']]:[]),['hab','Habilidades','sparkles'],['enviar','Enviar','send'],['config','Código','key-round'],['ajuda','Como usar','circle-help']]:[['config','Começar','key-round'],['ajuda','Como usar','circle-help']];
  if(!t.find(x=>x[0]===S.tab))S.tab=t[0][0];
  $('#tabs').innerHTML=t.map(([k,l,i])=>`<button data-t="${k}" aria-selected="${S.tab===k}">${ic(i)}${l}</button>`).join('');
  $('#sub').textContent=c?`Olá, ${c.name}! Seus registros vão para ${c.ther||'sua terapeuta'}.`:'Registre seu dia e envie para sua terapeuta';}
 const NEWURL='https://localizeaingrid.github.io/diario-terapia/',MOVED=!/github\.io$/.test(location.hostname);
 function movedCard(){return`<div class="card" style="border:2px solid #e8833a;background:#fff4e8"><h2 style="margin-top:0">O app mudou de endereço</h2><ol style="margin:0 0 10px;padding-left:20px"><li>Se tiver registros não enviados, toque em <b>Enviar</b> e mande para sua terapeuta.</li><li>Abra o novo endereço e cole lá o código que ela enviar.</li></ol><a class="wa" style="background:var(--navy)" href="${NEWURL}" target="_blank" rel="noopener">${ic('external-link')}Abrir o novo endereço</a><p class="note" style="margin:8px 0 0">${NEWURL}</p></div>`}
-function render(){tabs();$('#view').innerHTML=(MOVED&&S.tab!=='enviar'?movedCard():'')+(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,jornada,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}}
-const unsent=()=>S.skuse.filter(x=>!x.sent).length+S.mood.filter(x=>!x.sent).length+S.diary.filter(x=>!x.sent).length+Object.values(S.tasks).filter(x=>!x.sent).length+S.rpd.filter(x=>!x.sent).length+S.scales.filter(x=>!x.sent).length;
+function render(){tabs();$('#view').innerHTML=(MOVED&&S.tab!=='enviar'?movedCard():'')+(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,pausa,jornada,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}}
+const unsent=()=>(S.pausa||[]).filter(x=>!x.sent).length+S.skuse.filter(x=>!x.sent).length+S.mood.filter(x=>!x.sent).length+S.diary.filter(x=>!x.sent).length+Object.values(S.tasks).filter(x=>!x.sent).length+S.rpd.filter(x=>!x.sent).length+S.scales.filter(x=>!x.sent).length;
 function streak(){let n=0;for(let i=0;i<7;i++)if(S.diary.some(x=>x.d===addDays(today(),-i)))n++;return n}
 
 const pending=()=>(S.cfg?.tasks||[]).filter(x=>S.tasks[x.id]?.status==null);
@@ -299,10 +318,10 @@ function hab(){
 let msg='',msgAll=false;
 function build(all){const pick=arr=>arr.filter(x=>all||!x.sent).map(({sent,...r})=>r);
  const tasks=Object.entries(S.tasks).filter(([,x])=>all||!x.sent).map(([id,x])=>({id,status:x.status,note:x.note||'',d:x.d}));
- const o={v:2,kind:'paciente',pid:S.cfg.pid,at:today(),skuse:pick(S.skuse),mood:pick(S.mood),diary:pick(S.diary),tasks,rpd:pick(S.rpd),scales:pick(S.scales)};
- const n=o.skuse.length+o.mood.length+o.diary.length+o.tasks.length+o.rpd.length+o.scales.length;
- msg=n?`Registros de ${S.cfg.name}: ${o.mood.length?o.mood.length+' dia(s) de humor, ':''}${o.skuse.length?o.skuse.length+' uso(s) de habilidade, ':''}${o.diary.length} dia(s) de diário, ${o.tasks.length} tarefa(s), ${o.rpd.length} registro(s) de pensamento, ${o.scales.length} questionário(s). Cole no app da terapeuta:\n${enc(o)}`:'';msgAll=all&&!!n}
-function markSent(){[S.skuse,S.mood,S.diary,S.rpd,S.scales].forEach(l=>l.forEach(x=>x.sent=true));Object.values(S.tasks).forEach(x=>x.sent=true);save()}
+ const o={v:2,kind:'paciente',pid:S.cfg.pid,at:today(),pausa:pick(S.pausa),skuse:pick(S.skuse),mood:pick(S.mood),diary:pick(S.diary),tasks,rpd:pick(S.rpd),scales:pick(S.scales)};
+ const n=o.pausa.length+o.skuse.length+o.mood.length+o.diary.length+o.tasks.length+o.rpd.length+o.scales.length;
+ msg=n?`Registros de ${S.cfg.name}: ${o.mood.length?o.mood.length+' dia(s) de humor, ':''}${o.skuse.length?o.skuse.length+' uso(s) de habilidade, ':''}${o.pausa.length?o.pausa.length+' pausa(s), ':''}${o.diary.length} dia(s) de diário, ${o.tasks.length} tarefa(s), ${o.rpd.length} registro(s) de pensamento, ${o.scales.length} questionário(s). Cole no app da terapeuta:\n${enc(o)}`:'';msgAll=all&&!!n}
+function markSent(){[S.pausa,S.skuse,S.mood,S.diary,S.rpd,S.scales].forEach(l=>l.forEach(x=>x.sent=true));Object.values(S.tasks).forEach(x=>x.sent=true);save()}
 function enviar(){
  const n=unsent();if(!msgAll)build(false);
  const wa=`https://wa.me/${S.cfg.wa||''}?text=`;
@@ -320,10 +339,84 @@ function linkCard(){const c=linkCfg,same=S.cfg&&S.cfg.pid===c.pid&&S.cfg.wa===c.
  <p class="note">De: <b>${esc(c.ther||'sua terapeuta')}</b>${w?` · WhatsApp terminado em ${esc(w.slice(-4))}`:''}${S.cfg&&!same?'<br><b style="color:var(--warn)">Atenção: este código é de outra terapeuta ou de outro cadastro. Só confirme se você reconhece.</b>':''}</p>
  <button class="p" data-a="linkOk" style="width:100%">${ic('check')}${S.cfg?'Atualizar meu app':'Começar'}</button><button data-a="linkNo" style="width:100%;margin-top:8px">Agora não</button>
  <p class="note" style="margin-bottom:0">Seus registros já salvos continuam aqui.</p></div>`}
+/* ---------- Momento de pausa ---------- */
+const PZ=[['resp','Respiração guiada','wind','Acalmar o corpo em 1 a 5 minutos'],['tipp','TIPP guiado','thermometer-snowflake','Baixar uma emoção muito intensa'],['onda','Surfar o impulso','waves','Deixar o impulso passar sem agir'],['g54321','Aterramento 5-4-3-2-1','footprints','Voltar para o aqui e agora'],['folhas','Folhas no rio','leaf','Soltar um pensamento difícil'],['roda','Roda das emoções','circle-dot','Descobrir o que estou sentindo'],['cards','Treino de habilidades','layers','Qual habilidade usar em cada situação'],['dearman','Montador de DEAR MAN','message-square-text','Preparar um pedido ou um "não"'],['bingo','Bingo do autocuidado','grid-3x3','Pequenos cuidados da semana'],['caixa','Caixa da esperança','heart-handshake','O que me ajuda a seguir em frente']];
+let pz=null,pzT=null;
+const pzOn=()=>{const l=S.cfg?.pausa;return PZ.filter(([k])=>!l||l.includes(k))};
+function pzLog(a,extra){S.pausa=S.pausa||[];S.pausa.push({id:uid(),d:today(),k:a,...(extra||{}),sent:false});save()}
+function pzStop(){clearInterval(pzT);clearTimeout(pzT);pzT=null}
+function pausa(){
+ if(pz)return`<button data-a="pzBack" style="margin-bottom:10px">${ic('arrow-left')}Voltar</button>`+({resp:pzResp,tipp:pzTipp,onda:pzOnda,g54321:pz54,folhas:pzFolhas,roda:pzRoda,cards:pzCards,dearman:pzDear,bingo:pzBingo,caixa:pzCaixa}[pz.a]||(()=>''))();
+ const n7=(S.pausa||[]).filter(x=>x.d>addDays(today(),-7)).length;
+ return`<div class="card"><h2>Momento de pausa</h2><p class="note" style="margin-top:-4px">Atividades curtas para cuidar de você, ligadas ao que você aprende na terapia.${n7?` Você fez ${n7} pausa${n7>1?'s':''} nesta semana.`:''}</p>
+ <div class="pzg">${pzOn().map(([k,l,i,d])=>`<button data-pz="${k}" class="pzb"><span class="pzi">${ic(i)}</span><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>`;
+}
+function pzRun(sec,tick,done){pzStop();let t=sec;tick(t);pzT=setInterval(()=>{t--;tick(t);if(t<=0){pzStop();done&&done()}},1000)}
+const mmss=t=>Math.floor(t/60)+':'+pad(t%60);
+/* 1 respiração */
+function pzResp(){const run=pz.run;return`<div class="card" style="text-align:center"><h2>Respiração guiada</h2><p class="note">Inspire pelo nariz em 4 tempos e solte o ar devagar em 6. Expirar mais longo acalma o corpo.</p>
+ ${run?`<div class="bcirc"><span id="bt">Inspire</span></div><p style="font-size:22px;margin:8px 0" id="bclock">${mmss(pz.left)}</p><button data-a="pzEnd">${ic('square')}Terminar</button>`
+ :`<div class="bcirc still"><span>Pronto?</span></div><div class="seg2" style="margin-top:14px">${[1,3,5].map(m=>`<button data-pzm="${m}" class="${(pz.min||3)===m?'on':''}">${m} min</button>`).join('')}</div><button class="p" data-a="pzStart" style="width:100%;margin-top:12px">${ic('play')}Começar</button>`}</div>`}
+function pzRespGo(){pz.run=true;pz.left=(pz.min||3)*60;render();const ph=()=>{const e=(pz.min||3)*60-pz.left,c=e%10,b=$('#bt');if(b)b.textContent=c<4?'Inspire…':'Solte o ar devagar…'};pzRun(pz.left,t=>{pz.left=t;const c=$('#bclock');if(c)c.textContent=mmss(t);ph()},()=>{pzLog('resp',{min:pz.min||3});pz={a:'resp',fim:1};flash='Respiração concluída. Perceba como seu corpo está agora.';render()})}
+/* 2 TIPP */
+const TIPP=[['T','Temperatura','Molhe o rosto com água bem fria ou segure um pano gelado nos olhos e bochechas, prendendo a respiração por alguns segundos. Se tiver problema no coração, pule esta etapa.',30],['I','Intenso exercício','Faça um exercício forte: polichinelos, subir escadas, correr no lugar.',60],['P','Respiração compassada','Inspire em 4 tempos e solte o ar em 6, devagar.',60],['P','Relaxamento pareado','Ao inspirar, contraia os músculos (mãos, ombros, rosto). Ao soltar o ar, relaxe tudo e pense "calma".',60]];
+function pzTipp(){const i=pz.i||0,s=TIPP[i];if(pz.b==null)return`<div class="card"><h2>TIPP guiado</h2><p>Para quando a emoção está tão forte que fica difícil pensar.</p><label>De 0 a 10, quanto a emoção está forte agora? <b id="tbv">7</b><input type="range" id="tb" min="0" max="10" value="7"></label><button class="p" data-a="tippGo" style="width:100%">${ic('play')}Começar</button></div>`;
+ if(i>=TIPP.length)return`<div class="card"><h2>Pronto!</h2><label>E agora, de 0 a 10? <b id="tav">${pz.b}</b><input type="range" id="ta" min="0" max="10" value="${pz.b}"></label><button class="p" data-a="tippFim" style="width:100%">${ic('check')}Salvar</button></div>`;
+ return`<div class="card"><div class="rowx"><h2 style="margin:0"><span class="pill" style="background:var(--navy);color:#fff">${s[0]}</span> ${s[1]}</h2><span class="note">${i+1} de 4</span></div><p>${s[2]}</p><p style="font-size:34px;text-align:center;margin:10px 0" id="tclock">${mmss(pz.left??s[3])}</p>
+ <div class="row"><button class="p" data-a="tippT" style="flex:1">${ic(pzT?'pause':'timer')}${pzT?'Pausar':'Iniciar cronômetro'}</button><button data-a="tippN">Próximo ${ic('arrow-right')}</button></div></div>`}
+/* 10 surfar o impulso */
+const ONDA=['Note o impulso. Onde ele aparece no corpo?','Ele pode crescer. Você não precisa agir sobre ele.','Respire. Imagine que você está sobre uma prancha, em cima da onda.','Impulsos são como ondas: sobem, chegam ao pico e descem.','Observe sem julgar: é só uma sensação, ela vai passar.','Perceba se a intensidade já mudou um pouco.','Você está surfando. Continue respirando.','A onda está descendo. Você conseguiu atravessar.'];
+function pzOnda(){if(pz.b==null)return`<div class="card"><h2>Surfar o impulso</h2><p>Por 3 minutos, você vai observar o impulso como uma onda, sem agir sobre ele.</p><label>Qual impulso? (opcional)<input id="oq" placeholder="Ex.: me machucar, beber, mandar mensagem"></label><label>De 0 a 10, quanto está forte? <b id="obv">7</b><input type="range" id="ob" min="0" max="10" value="7"></label><button class="p" data-a="ondaGo" style="width:100%">${ic('play')}Começar</button></div>`;
+ if(pz.fim)return`<div class="card"><h2>Você atravessou a onda</h2><label>E agora, de 0 a 10? <b id="oav">${pz.b}</b><input type="range" id="oa" min="0" max="10" value="${pz.b}"></label><button class="p" data-a="ondaFim" style="width:100%">${ic('check')}Salvar</button><p class="note">Se o impulso continuar forte, use outra habilidade ou fale com alguém de confiança.</p></div>`;
+ return`<div class="card" style="text-align:center"><div class="wave"><i></i><i></i></div><p id="otx" style="font-size:19px;min-height:3em;margin:14px 0">${ONDA[0]}</p><p class="note" id="oclock">3:00</p><button data-a="ondaEnd">Terminar agora</button></div>`}
+/* 2 5-4-3-2-1 */
+const G54=[[5,'coisas que você VÊ','eye'],[4,'coisas que você pode TOCAR','hand'],[3,'sons que você OUVE','ear'],[2,'cheiros que você SENTE','flower'],[1,'gosto na boca ou algo bom em você','smile']];
+function pz54(){const i=pz.i||0;if(i>=5)return`<div class="card" style="text-align:center"><h2>Você está aqui, agora.</h2><p>Perceba seus pés no chão e sua respiração.</p><button class="p" data-a="pzBack">${ic('check')}Concluir</button></div>`;
+ const[n,t,icn]=G54[i],c=pz.c||0;return`<div class="card" style="text-align:center"><p class="note">${i+1} de 5</p><span class="pzi big">${ic(icn)}</span><h2>Encontre ${n} ${t}</h2><p class="note">Diga para si mesmo, em voz baixa, cada uma. Toque no círculo a cada uma.</p>
+ <div class="row" style="justify-content:center;gap:10px;margin:14px 0">${[...Array(n)].map((_,k)=>`<button data-g54 aria-label="Marcar" style="width:52px;height:52px;border-radius:50%;${k<c?'background:#3aa57a;border-color:#3aa57a;color:#fff':''}">${k<c?'✓':''}</button>`).join('')}</div>
+ ${c>=n?`<button class="p" data-a="g54n">${ic('arrow-right')}Próximo</button>`:''}</div>`}
+/* 4 folhas no rio */
+function pzFolhas(){return`<div class="card"><h2>Folhas no rio</h2><p>Escreva um pensamento que está te incomodando. Coloque-o numa folha e deixe o rio levar. Você não precisa brigar com ele nem acreditar nele.</p>
+ <div class="rio" id="rio"></div><label>Pensamento<input id="fq" maxlength="80" placeholder="Ex.: eu não vou dar conta"></label><button class="p" data-a="folhaGo" style="width:100%">${ic('leaf')}Colocar na folha</button>
+ <p class="note">O que você escreve aqui não fica salvo.</p></div>`}
+/* 19 roda das emoções */
+const EMS={Raiva:['#d64550','Calor no rosto, mandíbula travada, punhos fechados','Gritar, atacar, quebrar algo','Ação oposta: afastar-se com gentileza, falar baixo, fazer algo legal pela pessoa.'],Medo:['#6b4fa0','Coração acelerado, falta de ar, frio na barriga','Fugir, evitar, se esconder','Se o medo não combina com os fatos, faça aos poucos o que tem medo de fazer.'],Tristeza:['#4a7fc8','Peso no peito, cansaço, vontade de chorar','Se isolar, ficar na cama','Ação oposta: ativar-se, sair, procurar pessoas, fazer algo que dá sentido.'],Vergonha:['#e8833a','Rosto quente, olhar para baixo, querer sumir','Esconder-se, não olhar nos olhos','Se não fez nada errado, mostre-se: olhe nos olhos, mantenha a postura.'],Culpa:['#b4561c','Aperto no peito, inquietação','Pedir desculpas demais, se punir','Se feriu seus valores, repare e siga. Se não, não peça desculpas.'],Alegria:['#e5a823','Leveza, energia, sorriso','Compartilhar, se aproximar','Aproveite com atenção plena: note e guarde o momento.'],Amor:['#d6578e','Calor no peito, vontade de estar perto','Abraçar, cuidar','Se faz bem, expresse. Se não faz bem, afaste-se aos poucos.'],Nojo:['#3aa57a','Náusea, careta','Afastar, rejeitar','Se não combina com os fatos, aproxime-se com curiosidade.']};
+const RS=[['Coração acelerado','Medo'],['Calor no rosto','Raiva'],['Rosto quente','Vergonha'],['Peso no peito','Tristeza'],['Aperto no peito','Culpa'],['Vontade de chorar','Tristeza'],['Mandíbula travada','Raiva'],['Frio na barriga','Medo'],['Leveza','Alegria'],['Náusea','Nojo'],['Cansaço','Tristeza'],['Calor no peito','Amor']],RU=[['Gritar ou atacar','Raiva'],['Fugir ou evitar','Medo'],['Me esconder','Vergonha'],['Ficar na cama','Tristeza'],['Pedir desculpas','Culpa'],['Abraçar alguém','Amor'],['Compartilhar','Alegria'],['Afastar algo','Nojo']];
+function pzRoda(){const sel=pz.s||[],sc={};[...RS,...RU].forEach(([l,e])=>{if(sel.includes(l))sc[e]=(sc[e]||0)+1});const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ return`<div class="card"><h2>Roda das emoções</h2><p class="note">Marque o que você nota agora.</p><h3>No corpo</h3><div class="chips">${RS.map(([l])=>`<button data-rs="${l}" class="${sel.includes(l)?'on':''}">${l}</button>`).join('')}</div><h3>Vontade de…</h3><div class="chips">${RU.map(([l])=>`<button data-rs="${l}" class="${sel.includes(l)?'on':''}">${l}</button>`).join('')}</div></div>
+ ${top.length?top.map(([e])=>{const m=EMS[e];return`<div class="card" style="border-left:6px solid ${m[0]}"><p class="note" style="margin:0">Pode ser</p><h2 style="margin:0 0 6px;color:${m[0]}">${e}</h2><p style="margin:0 0 6px"><span class="note">Costuma aparecer como:</span> ${m[1]}</p><p style="margin:0 0 6px"><span class="note">Vontade comum:</span> ${m[2]}</p><p style="margin:0"><b>O que pode ajudar:</b> ${m[3]}</p></div>`}).join('')+`<button class="p" data-a="rodaOk" style="width:100%">${ic('check')}Registrar que nomeei a emoção</button>`:'<p class="note">Escolha pelo menos uma sensação ou vontade.</p>'}`}
+/* 7 cartões */
+const CARDS=[['Você recebeu uma crítica do chefe na frente de todos e sente muita raiva.',['TIPP','DEAR MAN','Acumular emoções positivas'],0,'Com emoção muito alta, primeiro baixe a intensidade (TIPP). Depois, com calma, você pode usar DEAR MAN para conversar.'],['Você quer pedir a alguém da família que pare de mexer nas suas coisas.',['DEAR MAN','Aceitação radical','STOP'],0,'DEAR MAN ajuda a pedir algo de forma clara e respeitosa: descrever, expressar, afirmar e reforçar.'],['Sente um impulso forte de fazer algo que vai se arrepender.',['STOP','Verificar os fatos','Ação oposta'],0,'STOP: pare, dê um passo atrás, observe e prossiga com atenção. É a habilidade do "antes de agir".'],['Está há dias sem sair de casa, triste e sem vontade de nada.',['Ação oposta','TIPP','DEAR MAN'],0,'Quando a tristeza pede isolamento, a ação oposta é ativar-se: sair, se mexer, fazer algo pequeno que tenha sentido.'],['Algo que você não pode mudar aconteceu e você não para de pensar "não é justo".',['Aceitação radical','DEAR MAN','Verificar os fatos'],0,'Aceitação radical: reconhecer a realidade como ela é, mesmo sem aprovar. Lutar contra o que não se muda aumenta o sofrimento.'],['Você acha que sua amiga está brava porque ela não respondeu a mensagem.',['Verificar os fatos','TIPP','Ação oposta'],0,'Verificar os fatos: qual é a evidência? Existem outras explicações? A emoção combina com os fatos?'],['Está com medo de ir a uma entrevista, mas ela é importante para você.',['Ação oposta','STOP','Aceitação radical'],0,'Quando o medo não combina com o perigo real, a ação oposta é se aproximar aos poucos do que dá medo.'],['Você teve um dia ótimo e quer aproveitar mais esses momentos.',['Acumular emoções positivas','TIPP','STOP'],0,'Acumular emoções positivas: notar, planejar e repetir atividades prazerosas, com atenção plena.'],['Alguém te pede um favor que você não quer fazer.',['DEAR MAN','Ação oposta','TIPP'],0,'DEAR MAN também serve para dizer não: descreva, expresse, afirme seu não e mantenha a calma.'],['Você está numa crise e não consegue pensar em nada.',['TIPP','Verificar os fatos','DEAR MAN'],0,'Em crise, o corpo vem primeiro: TIPP muda a química do corpo em minutos.']];
+function pzCards(){const ord=pz.o||(pz.o=[...CARDS.keys()].sort(()=>Math.random()-.5)),i=pz.i||0;if(i>=ord.length)return`<div class="card" style="text-align:center"><h2>Treino concluído!</h2><p>Você acertou ${pz.ok||0} de ${ord.length}. O importante é treinar: na hora difícil, a habilidade vem mais fácil.</p><button class="p" data-a="cardsFim">${ic('check')}Concluir</button></div>`;
+ const c=CARDS[ord[i]],r=pz.r;return`<div class="card"><p class="note">${i+1} de ${ord.length}</p><h2 style="font-size:22px">${c[0]}</h2><p class="note">Qual habilidade usar primeiro?</p>
+ <div class="mlv">${c[1].map((o,k)=>`<button data-cr="${k}" ${r!=null?'disabled':''} style="${r!=null&&k===c[2]?'border-color:#3aa57a;background:#e3f4e9':''}${r===k&&k!==c[2]?'border-color:#e8833a;background:#fff4e8':''}">${o}</button>`).join('')}</div>
+ ${r!=null?`<p style="margin:12px 0">${r===c[2]?'<b style="color:#1d7a45">Isso mesmo!</b> ':'<b style="color:#b4561c">Quase.</b> '}${c[3]}</p><button class="p" data-a="crN" style="width:100%">Próximo ${ic('arrow-right')}</button>`:''}</div>`}
+/* 23 DEAR MAN */
+const DM=[['D','Descreva','Os fatos, sem julgar','Ex.: Ontem você entrou no meu quarto sem bater'],['E','Expresse','O que você sente ou pensa','Ex.: Eu me sinto desrespeitada quando isso acontece'],['A','Afirme','Peça claramente ou diga não','Ex.: Peço que você bata antes de entrar'],['R','Reforce','O que a pessoa ganha','Ex.: Assim a gente briga menos e eu fico mais tranquila']];
+function pzDear(){const v=pz.v||{};const txt=DM.map(([k])=>v[k]).filter(Boolean).join('. ').replace(/\.\./g,'.');return`<div class="card"><h2>Montador de DEAR MAN</h2><p class="note">Para pedir algo ou dizer não de forma clara e respeitosa.</p>
+ ${DM.map(([k,l,d,ex])=>`<label><b>${k} · ${l}</b> <span class="note">— ${d}</span><input data-dm="${k}" value="${esc(v[k]||'')}" placeholder="${ex}"></label>`).join('')}
+ <div style="background:var(--cream);border-radius:14px;padding:12px;margin:6px 0"><p class="note" style="margin:0 0 4px">Sua fala</p><p id="dmtxt" style="margin:0">${esc(txt)||'—'}</p></div>
+ <p style="margin:8px 0 4px"><b>Na hora de falar (MAN):</b></p><ul style="margin:0 0 10px;padding-left:20px"><li><b>M</b>antenha o foco: volte ao pedido se a conversa desviar.</li><li><b>A</b>parente confiança: voz firme, olhar, postura.</li><li><b>N</b>egocie: esteja aberta a outras soluções.</li></ul>
+ <div class="row"><button class="p" data-a="dmCopy" style="flex:1">${ic('copy')}Copiar a fala</button><button data-a="dmOk">${ic('check')}Pronto</button></div><p class="note" id="dmok"></p></div>`}
+/* 28 bingo */
+const BG=['Bebi água','Tomei sol','Caminhei','Falei com alguém querido','Comi uma refeição com calma','Dormi bem','Fiz algo que gosto','Arrumei um cantinho','Usei uma habilidade','Fiquei longe do celular por 1h','Escutei uma música que gosto','Fui gentil comigo','Tomei banho com calma','Me alonguei','Aprendi algo novo','Agradeci por algo'];
+const wkOf=d=>{const x=new Date(d+'T12:00');const t=new Date(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-'+pad(Math.ceil(((t-y)/864e5+1)/7))};
+function pzBingo(){S.bingo=S.bingo||{};const w=wkOf(today()),m=S.bingo[w]||[];const L=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]],lines=L.filter(l=>l.every(i=>m.includes(i))).length;
+ return`<div class="card"><h2>Bingo do autocuidado</h2><p class="note">Marque o que você fez nesta semana. Sem pressa e sem cobrança: cada quadrado é um cuidado.</p>
+ <div class="bingo">${BG.map((t,i)=>`<button data-bg="${i}" class="${m.includes(i)?'on':''}">${t}</button>`).join('')}</div>
+ <p style="margin:10px 0 0">${m.length?`<b>${m.length} cuidado${m.length>1?'s':''}</b> nesta semana`:'Comece por um.'}${lines?` · <b style="color:#1d7a45">${lines} linha${lines>1?'s':''} completa${lines>1?'s':''}! 🎉</b>`:''}</p></div>`}
+/* 9 caixa da esperança */
+function pzCaixa(){S.caixa=S.caixa||{fr:[],mot:[],pes:[],mus:[]};const C=S.caixa,T=S.cfg.ther||'sua terapeuta';
+ const sec=(k,t,ph,tel)=>`<div class="card"><h3 style="margin-top:0">${t}</h3>${C[k].map((x,i)=>`<div class="rowx" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${k==='mus'&&/^https:\/\//.test(x)?`<a href="${esc(x)}" target="_blank" rel="noopener">${esc(x.length>40?x.slice(0,40)+'…':x)}</a>`:esc(k==='pes'?x.n:x)}${k==='pes'&&x.t?` <span class="note">· ${esc(x.t)}</span>`:''}</span><span class="row" style="gap:6px">${k==='pes'&&x.t?`<a class="wa" style="min-height:36px;padding:0 10px;font-size:13px" href="https://wa.me/${String(x.t).replace(/\D/g,'').replace(/^(?!55)/,'55')}" target="_blank" rel="noopener">${ic('message-circle')}</a>`:''}<button data-cxdel="${k}:${i}" aria-label="Remover" style="min-height:36px">${ic('x')}</button></span></div>`).join('')}
+  <div class="row" style="margin-top:8px"><input id="cx_${k}" placeholder="${ph}" style="flex:1 1 160px">${tel?'<input id="cx_pest" placeholder="WhatsApp (opcional)" inputmode="tel" style="flex:1 1 120px">':''}<button data-cxadd="${k}">${ic('plus')}</button></div></div>`;
+ return`<div class="card" style="background:#fdf1f4;border-color:#f3cdd8"><h2>Minha caixa da esperança</h2><p>Guarde aqui o que te lembra que vale a pena seguir: frases, motivos, pessoas e músicas. Abra quando estiver difícil. Monte com calma, num dia mais tranquilo.</p></div>
+ ${sec('mot','Meus motivos para seguir em frente','Ex.: meus filhos, ver o mar de novo')}${sec('fr','Frases que me ajudam','Ex.: Isso também vai passar')}${sec('pes','Pessoas com quem posso falar','Nome',1)}${sec('mus','Músicas e vídeos que me fazem bem','Cole o link ou escreva o nome')}
+ <div class="al"><b>Se estiver em perigo agora:</b> ligue <b>188</b> (CVV, 24 horas), <b>192</b> (SAMU) ou vá ao pronto-socorro. Avise também ${esc(T)}.</div>`}
+
 function jornada(){
  const c=S.cfg,T=c.ther||'sua terapeuta',now=today(),ym=now.slice(0,7),MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+ym.slice(5)-1];
  const tk=Object.entries(S.tasks).map(([id,v])=>({id,...v,title:(c.tasks||[]).find(x=>x.id===id)?.title||v.title||'Tarefa'})).filter(x=>x.status!=null);
- const days=new Set([...S.mood.map(x=>x.d),...S.diary.map(x=>x.d),...S.rpd.map(x=>x.d),...S.scales.map(x=>x.d),...S.skuse.map(x=>x.d),...tk.map(x=>x.d)].filter(Boolean));
+ const days=new Set([...S.mood.map(x=>x.d),...S.diary.map(x=>x.d),...S.rpd.map(x=>x.d),...S.scales.map(x=>x.d),...S.skuse.map(x=>x.d),...(S.pausa||[]).map(x=>x.d),...tk.map(x=>x.d)].filter(Boolean));
  const dm=[...days].filter(d=>d.startsWith(ym)).length,nd=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate();
  const cal=[...Array(nd)].map((_,i)=>{const d=ym+'-'+pad(i+1);return`<span title="${br(d)}" style="width:22px;height:22px;border-radius:7px;display:inline-grid;place-items:center;font-size:11px;${days.has(d)?'background:#3aa57a;color:#fff;font-weight:700':d>now?'background:transparent;color:var(--line)':'background:var(--cream);color:var(--mut)'}">${i+1}</span>`}).join('');
  const by={};S.skuse.forEach(u=>{const k=u.title||(skl().find(x=>x.id===u.sk)||{}).title||'Habilidade';(by[k]=by[k]||[]).push(u)});
@@ -332,7 +425,7 @@ function jornada(){
  const rp=S.rpd.filter(x=>x.i0!=null&&x.i1!=null),rd=rp.length?Math.round(rp.reduce((s,x)=>s+(x.i0-x.i1),0)/rp.length):0;
  const done=tk.filter(x=>x.status===1).length,part=tk.filter(x=>x.status===.5).length;
  const W=(c.wins||[]).map(w=>({t:w.wt,d:w.wd,ap:w.wap,b:w.wb,a:w.wa,m:w.wm})).sort((a,b)=>a.d<b.d?1:-1);
- const ev=[...S.mood.map(x=>({d:x.d,i:'activity',t:'Registrou o humor do dia'})),...S.diary.map(x=>({d:x.d,i:'sun',t:'Preencheu o cartão diário'})),...S.rpd.map(x=>({d:x.d,i:'brain',t:`Reequilibrou um pensamento${x.i0!=null&&x.i1!=null&&x.i0>x.i1?`: de ${x.i0}% para ${x.i1}%`:''}`})),...S.skuse.map(u=>({d:u.d,i:'sparkles',t:`Usou ${u.title||'uma habilidade'}${u.h===2?': ajudou muito':u.h===1?': ajudou um pouco':''}`,hl:u.h===2})),...tk.filter(x=>x.status>0).map(x=>({d:x.d,i:'square-check',t:`${x.status===1?'Fez':'Fez em parte'} a tarefa: ${x.title}`})),...S.scales.map(x=>({d:x.d,i:'list-checks',t:`Respondeu o ${x.type}`})),...W.map(w=>({d:w.d,i:'trophy',t:'Conquista: '+w.t,hl:true}))].filter(e=>e.d).sort((a,b)=>a.d<b.d?1:-1).slice(0,30);
+ const ev=[...S.mood.map(x=>({d:x.d,i:'activity',t:'Registrou o humor do dia'})),...S.diary.map(x=>({d:x.d,i:'sun',t:'Preencheu o cartão diário'})),...S.rpd.map(x=>({d:x.d,i:'brain',t:`Reequilibrou um pensamento${x.i0!=null&&x.i1!=null&&x.i0>x.i1?`: de ${x.i0}% para ${x.i1}%`:''}`})),...S.skuse.map(u=>({d:u.d,i:'sparkles',t:`Usou ${u.title||'uma habilidade'}${u.h===2?': ajudou muito':u.h===1?': ajudou um pouco':''}`,hl:u.h===2})),...tk.filter(x=>x.status>0).map(x=>({d:x.d,i:'square-check',t:`${x.status===1?'Fez':'Fez em parte'} a tarefa: ${x.title}`})),...S.scales.map(x=>({d:x.d,i:'list-checks',t:`Respondeu o ${x.type}`})),...(S.pausa||[]).map(x=>{const z=PZ.find(q=>q[0]===x.k);return{d:x.d,i:z?z[2]:'flower-2',t:`Fez uma pausa: ${z?z[1]:''}${x.b!=null&&x.a!=null&&x.b>x.a?` (de ${x.b} para ${x.a})`:''}`}}),...W.map(w=>({d:w.d,i:'trophy',t:'Conquista: '+w.t,hl:true}))].filter(e=>e.d).sort((a,b)=>a.d<b.d?1:-1).slice(0,30);
  const any=days.size||W.length;
  return`<div class="card"><h2>Minha jornada</h2><p class="note" style="margin-top:-4px">Tudo aqui foi feito por você. Cada registro é um passo de cuidado consigo.</p>
  <div style="background:#e3f4e9;border-radius:16px;padding:14px;margin:8px 0"><b style="font-size:28px;color:#1d5e3e">${dm}</b> <b style="color:#1d5e3e">dia${dm===1?'':'s'} de cuidado em ${MES}</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:10px">${cal}</div><p class="note" style="margin:10px 0 0">Registrar um dia difícil também conta: é você prestando atenção em si.</p></div></div>
@@ -355,6 +448,7 @@ function ajuda(){
  S_.push(step(++n,'square-check','Marcar as tarefas de casa',`<p style="margin:0">Na aba <b>Tarefas</b>, toque em <b>Fiz</b>, <b>Fiz em parte</b> ou <b>Não fiz</b>. Se quiser, escreva um comentário: o que ajudou ou o que atrapalhou. Cada toque já salva.</p>`));
  S_.push(step(++n,'brain','Registrar um pensamento',`<p style="margin:0">Use a aba <b>Pensamentos</b> quando sentir uma emoção forte: escreva o que aconteceu, o que passou pela cabeça e a emoção, marque a intensidade, veja as armadilhas do pensamento e tente escrever um pensamento mais equilibrado.</p>`));
  if(q)S_.push(step(++n,'list-checks','Responder os questionários',`<p style="margin:0">Na aba <b>Questionários</b>, responda quando ${esc(T)} pedir. Escolha a opção que mais combina com você e toque em <b>Salvar respostas</b>.</p>`));
+ if(pzOn().length)S_.push(step(++n,'flower-2','Fazer uma pausa',`<p style="margin:0">Na aba <b>Pausa</b> há atividades curtas para acalmar, soltar pensamentos, nomear emoções, treinar habilidades e se cuidar. Use quando precisar ou como hábito. Cada pausa conta como dia de cuidado na sua jornada.</p>`));
  S_.push(step(++n,'sparkles','Rever as habilidades',`<p style="margin:0">Na aba <b>Habilidades</b> ficam os passos de tudo o que você aprendeu na terapia. Abra sempre que precisar lembrar.</p>`));
  S_.push(step(++n,'send','Enviar para '+esc(T),`<ol><li>Abra a aba <b>Enviar</b>.</li><li>Toque em <b>Enviar no WhatsApp</b>: a conversa abre com a mensagem pronta.</li><li>Toque em enviar no WhatsApp.</li></ol><p class="note" style="margin:0">Combine com ${esc(T)} de quanto em quanto tempo enviar. Se não combinaram, envie pelo menos uma vez por semana e no dia da sessão.</p>`));
  S_.push(step(++n,'refresh-cw','Quando chegar um código novo',`<p style="margin:0">Quando ${esc(T)} passar uma tarefa ou habilidade nova, ela manda um código novo no WhatsApp. Copie a mensagem, abra a aba <b>Código</b> e toque em <b>Colar o código copiado</b>. Seus registros continuam salvos.</p>`));
@@ -375,7 +469,7 @@ const keep=()=>{const y=scrollY;render();scrollTo(0,y)};
 document.addEventListener('click',async e=>{
  const ln=e.target.closest('a[data-sent]');if(ln){markSent();msgAll=false;setTimeout(()=>{flash='Enviado para o WhatsApp. Obrigado!';msg='';render()},800);return}
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.t){if(S.tab==='hab')readSu();if(S.tab==='humor')readMood();if(S.tab==='hoje')cardRead(draft);if(S.tab==='rpd')readRpd();S.tab=b.dataset.t;save();render();scrollTo(0,0);return}
+ if(b.dataset.t){pzStop();if(b.dataset.t!=='pausa')pz=null;if(S.tab==='hab')readSu();if(S.tab==='humor')readMood();if(S.tab==='hoje')cardRead(draft);if(S.tab==='rpd')readRpd();S.tab=b.dataset.t;save();render();scrollTo(0,0);return}
  if(b.dataset.mk){readMood();const k=b.dataset.mk;let v=b.dataset.mv;v=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;md[k]=md[k]===v&&k!=='m'&&k!=='death'?null:v;keep();return}
  if(b.dataset.msig){readMood();const g=b.dataset.msig;md.signs=(md.signs||[]).includes(g)?md.signs.filter(x=>x!==g):[...(md.signs||[]),g];keep();return}
  if(b.dataset.g){cardRead(draft);cardClick(b,draft);keep();return}
@@ -386,6 +480,31 @@ document.addEventListener('click',async e=>{
  const a=b.dataset.a;
  if(a==='addEmo'||a==='addSk'){cardAdd(a,draft);keep();return}
  if(a==='saveDay'){cardRead(draft);const o={...cardEntry(draft),id:S.diary.find(x=>x.d===draft.d)?.id||uid(),sent:false};S.diary=S.diary.filter(x=>x.d!==o.d);S.diary.push(o);S.diary.sort((x,y)=>x.d<y.d?-1:1);save();draft=null;flash='Dia salvo. Obrigado por registrar! Quando quiser, toque em Enviar.';render();scrollTo(0,0)}
+ if(b.dataset.pz){pzStop();pz={a:b.dataset.pz};render();scrollTo(0,0);return}
+ if(a==='pzBack'){pzStop();pz=null;render();scrollTo(0,0);return}
+ if(b.dataset.pzm){pz.min=+b.dataset.pzm;keep();return}
+ if(a==='pzStart'){pzRespGo();return}
+ if(a==='pzEnd'){pzStop();const done=(pz.min||3)*60-(pz.left||0);if(done>=30)pzLog('resp',{min:Math.round(done/60*10)/10});pz={a:'resp'};flash=done>=30?'Respiração registrada. Muito bem.':'';render();return}
+ if(a==='tippGo'){pz.b=+$('#tb').value;pz.i=0;pz.left=TIPP[0][3];keep();return}
+ if(a==='tippT'){if(pzT){pzStop();keep();return}pzRun(pz.left,t=>{pz.left=t;const c=$('#tclock');if(c)c.textContent=mmss(t)},()=>{pz.i++;pz.left=TIPP[pz.i]?.[3];keep()});keep();return}
+ if(a==='tippN'){pzStop();pz.i++;pz.left=TIPP[pz.i]?.[3];keep();return}
+ if(a==='tippFim'){pzLog('tipp',{b:pz.b,a:+$('#ta').value});const d=pz.b-+$('#ta').value;pz=null;flash=d>0?`A emoção baixou ${d} ponto${d>1?'s':''}. Você conseguiu!`:'Registrado. Se continuar forte, tente outra habilidade ou fale com alguém.';render();scrollTo(0,0);return}
+ if(a==='ondaGo'){pz.q=$('#oq').value;pz.b=+$('#ob').value;keep();let k=0;pzRun(180,t=>{const c=$('#oclock');if(c)c.textContent=mmss(t);if(t%22===0&&t<180){k=Math.min(ONDA.length-1,k+1);const x=$('#otx');if(x)x.textContent=ONDA[k]}},()=>{pz.fim=1;keep()});return}
+ if(a==='ondaEnd'){pzStop();pz.fim=1;keep();return}
+ if(a==='ondaFim'){pzLog('onda',{b:pz.b,a:+$('#oa').value});const d=pz.b-+$('#oa').value;pz=null;flash=d>0?`O impulso baixou ${d} ponto${d>1?'s':''} e você não precisou agir sobre ele.`:'Você observou o impulso sem agir. Isso já é uma vitória.';render();scrollTo(0,0);return}
+ if(b.dataset.g54!=null){pz.c=(pz.c||0)+1;keep();return}
+ if(a==='g54n'){pz.i=(pz.i||0)+1;pz.c=0;if(pz.i>=5){pzLog('g54321');pz.i=5}keep();return}
+ if(a==='folhaGo'){const v=$('#fq').value.trim();if(!v)return;const f=document.createElement('div');f.className='folha';f.textContent=v;$('#rio').appendChild(f);setTimeout(()=>f.remove(),9500);$('#fq').value='';if(!pz.n){pzLog('folhas')}pz.n=(pz.n||0)+1;return}
+ if(b.dataset.rs){const l=b.dataset.rs;pz.s=(pz.s||[]).includes(l)?pz.s.filter(x=>x!==l):[...(pz.s||[]),l];keep();return}
+ if(a==='rodaOk'){pzLog('roda');pz=null;flash='Nomear a emoção já ajuda a regulá-la. Muito bem!';render();scrollTo(0,0);return}
+ if(b.dataset.cr!=null){pz.r=+b.dataset.cr;const c=CARDS[pz.o[pz.i||0]];if(pz.r===c[2])pz.ok=(pz.ok||0)+1;keep();return}
+ if(a==='crN'){pz.i=(pz.i||0)+1;pz.r=null;keep();return}
+ if(a==='cardsFim'){pzLog('cards',{ok:pz.ok||0,n:pz.o.length});pz=null;render();scrollTo(0,0);return}
+ if(a==='dmCopy'){const t=$('#dmtxt').textContent;try{await navigator.clipboard.writeText(t);$('#dmok').textContent='Copiado!'}catch(err){$('#dmok').textContent='Selecione o texto e copie.'}return}
+ if(a==='dmOk'){pzLog('dearman');pz=null;flash='Fala pronta. Ensaie em voz alta antes da conversa.';render();scrollTo(0,0);return}
+ if(b.dataset.bg!=null){S.bingo=S.bingo||{};const w=wkOf(today()),i=+b.dataset.bg,m=S.bingo[w]||[];S.bingo[w]=m.includes(i)?m.filter(x=>x!==i):[...m,i];if(!m.includes(i)&&!(S.pausa||[]).some(x=>x.k==='bingo'&&x.d===today()))pzLog('bingo');else save();keep();return}
+ if(b.dataset.cxadd){const k=b.dataset.cxadd,e=$('#cx_'+k),v=e.value.trim();if(!v)return;S.caixa[k].push(k==='pes'?{n:v,t:($('#cx_pest')?.value||'').trim()}:v);if(!(S.pausa||[]).some(x=>x.k==='caixa'&&x.d===today()))pzLog('caixa');else save();keep();return}
+ if(b.dataset.cxdel){const[k,i]=b.dataset.cxdel.split(':');S.caixa[k].splice(+i,1);save();keep();return}
  if(b.dataset.su){const d=new Date();suF={sk:b.dataset.su,d:today(),t:pad(d.getHours())+':'+pad(d.getMinutes()),n:'',b:7,a:4,h:null};keep();return}
  if(b.dataset.suh!=null){readSu();suF.h=+b.dataset.suh;keep();return}
  if(a==='suX'){suF=null;keep();return}
@@ -404,6 +523,8 @@ document.addEventListener('input',e=>{
  if(e.target.id==='ri1')$('#i1v').textContent=e.target.value+'%';
  if(e.target.id==='remT'){S.remT=e.target.value||'20:00';save()}
  if(e.target.id==='su_b')$('#su_bv').textContent=e.target.value;
+ {const m={tb:'#tbv',ta:'#tav',ob:'#obv',oa:'#oav'}[e.target.id];if(m&&$(m))$(m).textContent=e.target.value}
+ if(e.target.dataset.dm&&pz){pz.v=pz.v||{};pz.v[e.target.dataset.dm]=e.target.value.trim().replace(/\.$/,'');const t=$('#dmtxt');if(t)t.textContent=DM.map(([k])=>pz.v[k]).filter(Boolean).join('. ')||'—'}
  if(e.target.id==='su_a')$('#su_av').textContent=e.target.value;
  if(e.target.dataset.tnote){const id=e.target.dataset.tnote;S.tasks[id]={...(S.tasks[id]||{}),note:e.target.value,d:today(),sent:false};save()}
 });
