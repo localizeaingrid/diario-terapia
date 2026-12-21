@@ -204,7 +204,9 @@ function tabs(){const c=S.cfg;const on=c&&card().on;
  if(!t.find(x=>x[0]===S.tab))S.tab=t[0][0];
  $('#tabs').innerHTML=t.map(([k,l,i])=>`<button data-t="${k}" aria-selected="${S.tab===k}">${ic(i)}${l}</button>`).join('');
  $('#sub').textContent=c?`Olá, ${c.name}! Seus registros vão para ${c.ther||'sua terapeuta'}.`:'Registre seu dia e envie para sua terapeuta';}
-function render(){tabs();$('#view').innerHTML=(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,jornada,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}}
+const NEWURL='https://localizeaingrid.github.io/diario-terapia/',MOVED=!/github\.io$/.test(location.hostname);
+function movedCard(){return`<div class="card" style="border:2px solid #e8833a;background:#fff4e8"><h2 style="margin-top:0">O app mudou de endereço</h2><ol style="margin:0 0 10px;padding-left:20px"><li>Se tiver registros não enviados, toque em <b>Enviar</b> e mande para sua terapeuta.</li><li>Abra o novo endereço e cole lá o código que ela enviar.</li></ol><a class="wa" style="background:var(--navy)" href="${NEWURL}" target="_blank" rel="noopener">${ic('external-link')}Abrir o novo endereço</a><p class="note" style="margin:8px 0 0">${NEWURL}</p></div>`}
+function render(){tabs();$('#view').innerHTML=(MOVED&&S.tab!=='enviar'?movedCard():'')+(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,jornada,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}}
 const unsent=()=>S.skuse.filter(x=>!x.sent).length+S.mood.filter(x=>!x.sent).length+S.diary.filter(x=>!x.sent).length+Object.values(S.tasks).filter(x=>!x.sent).length+S.rpd.filter(x=>!x.sent).length+S.scales.filter(x=>!x.sent).length;
 function streak(){let n=0;for(let i=0;i<7;i++)if(S.diary.some(x=>x.d===addDays(today(),-i)))n++;return n}
 
@@ -312,7 +314,7 @@ function enviar(){
 }
 let linkCfg=null,delArm='';
 const delBtn=(k,id)=>`<button type="button" data-del="${k}" data-id="${esc(id)}" style="min-height:36px;font-size:13px;${delArm===k+id?'background:#d64550;color:#fff;border-color:#d64550':''}">${ic('trash-2')}${delArm===k+id?'Toque de novo para excluir':'Excluir'}</button>`;
-function fromHash(){const h=(location.hash||'').slice(1);if(!/^tccdbt1-/i.test(h))return;let b=h.slice(8).replace(/-a/g,'+').replace(/-b/g,'/');while(b.length%4)b+='=';const c=dec('TCCDBT1:'+b);if(!c||c.kind!=='config')return;if(c.ts&&S.cfgTs&&c.ts<=S.cfgTs)return;linkCfg=c}
+async function fromHash(){const h=(location.hash||'').slice(1);const m=h.match(/^tccdbt([12])-(.+)$/i);if(!m)return;let b=m[2].replace(/-a/g,'+').replace(/-b/g,'/');while(b.length%4)b+='=';const c=await decAny('TCCDBT'+m[1]+':'+b);if(!c||c.kind!=='config')return;if(c.ts&&S.cfgTs&&c.ts<=S.cfgTs){try{history.replaceState(null,'',location.pathname)}catch(e){}return}linkCfg=c;render()}
 function linkCard(){const c=linkCfg,same=S.cfg&&S.cfg.pid===c.pid&&S.cfg.wa===c.wa;const w=String(c.wa||'');
  return`<div class="card" style="border:2px solid var(--mid)"><h2>${S.cfg?'Atualização da sua terapeuta':'Bem-vindo(a)!'}</h2><p>${S.cfg?'Chegou uma atualização com o que foi combinado na sessão.':'Este link vai personalizar seu diário de terapia.'}</p>
  <p class="note">De: <b>${esc(c.ther||'sua terapeuta')}</b>${w?` · WhatsApp terminado em ${esc(w.slice(-4))}`:''}${S.cfg&&!same?'<br><b style="color:var(--warn)">Atenção: este código é de outra terapeuta ou de outro cadastro. Só confirme se você reconhece.</b>':''}</p>
@@ -412,7 +414,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const t=e.target.datas
  flash=SCALES[t]?`${t} salvo. Pontuação: ${total}. Converse sobre isso com sua terapeuta.`:`${t} salvo. Obrigado! Sua terapeuta vai ver o resultado.`;render();
  if(t==='PHQ-9'&&it[8]>0)$('#view').insertAdjacentHTML('afterbegin','<div class="al"><b>Obrigado por contar como você está.</b> Você marcou que teve pensamentos de se ferir ou de que seria melhor estar morto(a). Fale com sua terapeuta hoje. Se estiver em perigo agora, ligue 188 (CVV, 24h) ou 192 (SAMU), ou vá ao pronto-socorro mais próximo.</div>');
  scrollTo(0,0)});
-try{fromHash()}catch(e){}addEventListener('hashchange',()=>{try{fromHash();render()}catch(e){}});
+fromHash().catch(()=>{});addEventListener('hashchange',()=>{fromHash().catch(()=>{})});
 render();
 }
 </script>
