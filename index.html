@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu diário de terapia</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d1170"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Diário"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="App para o paciente de psicoterapia TCC e DBT registrar no celular o cartão diário (impulsos, emoções com emoji, comportamentos, habilidades, pensamentos e sono), tarefas de casa, registros de pensamentos com termômetro e questionários, e enviar tudo à terapeuta pelo WhatsApp. Visual claro em tom de areia com detalhes em azul e cores por nível, parecido com um diário de humor ou cartão diário DBT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0d1170;--mid:#3d9fd0;--sky:#8cc8ef;--bg:#efe7da;--pan:#fbf8f2;--cream:#e6dac6;--ink:#1d1a2e;--mut:#6b6276;--line:#e2d5c1;--soft:#e9eef6;--hi:#0d1170;--warn:#d6455d}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:var(--hi)}h1 em{font-style:italic}h2{font-size:30px;margin-bottom:12px}h3{font-size:17px;margin:18px 0 8px}
+.lucide{width:18px;height:18px;stroke-width:1.8;flex:none}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--pan);cursor:pointer;font-weight:600}
+button.p{background:var(--navy);border-color:var(--navy);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--pan)}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}label>*{margin-top:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px 16px 0}
+.w{max-width:760px;margin:auto}
+header h1{font-size:clamp(36px,9vw,48px);line-height:1}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+nav button{flex:none}
+nav button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{padding:18px 16px 30px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}
+.note{font-size:13px;color:var(--mut)}
+.rowx{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}.chk input{width:24px;min-height:24px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:38px;font-size:14px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.thermo{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#4aa3c8,#3aa57a,#e5a823,#e8833a,#d64550);margin:30px 0 8px}
+.thermo b{position:absolute;top:-28px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.thermo i{position:absolute;top:-4px;width:4px;height:24px;background:var(--ink);transform:translateX(-50%);border-radius:2px}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+input[type=range]{padding:0;accent-color:var(--navy)}
+.ok{background:#dff1e6;border-left:4px solid #3aa57a;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.al{background:#fde8ec;border-left:4px solid var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.sk{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px}.sk summary{cursor:pointer;font-weight:700}.sk ol{margin:8px 0 0;padding-left:20px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:99px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;margin:10px 0}
+.pend{width:100%;justify-content:space-between;background:#fbefcf;border-color:#e5a823;color:#5c3d05;margin-bottom:14px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:99px;background:#1f8f55;color:#fff;font-weight:700;text-decoration:none;font-size:18px;margin:12px 0}
+footer{max-width:760px;margin:0 auto 30px;padding:14px 16px;font-size:14px;color:var(--mut)}
+footer b{color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{min-width:44px;padding:0 10px;background:var(--lv,var(--pan));border-color:transparent;font-weight:700}.seg button.on,.yn.on{background:var(--lvs);color:#fff;border-color:transparent;box-shadow:0 0 0 3px rgba(29,26,46,.12)}
+.drow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;margin-bottom:8px;border-radius:16px;background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--c,var(--line))}.drow>b{font-size:17px}
+.sleep{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sleep button{flex-direction:column;height:auto;min-height:76px;padding:6px 2px;border-radius:16px;font-size:12px;gap:2px;background:var(--pan)}.sleep button span{font-size:28px;line-height:1}.sleep button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.chips button.on{background:#d3eedf;border-color:#3aa57a;color:#1d5e3e}
+
+.mlv{display:flex;flex-direction:column;gap:6px}
+.mlv button{justify-content:flex-start;text-align:left;min-height:52px;border-radius:16px;border:2px solid var(--line);background:var(--pan);padding:8px 14px;font-weight:600;line-height:1.25}
+.mlv button b{display:inline-grid;place-items:center;min-width:38px;height:30px;border-radius:10px;color:#fff;font-size:15px;flex:none}
+.mlv button small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.mlv button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--pan))}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}.seg2 button{min-height:40px;font-size:14px;flex:1 1 auto}
+.seg2 button.on{background:var(--c,var(--navy));color:#fff;border-color:var(--c,var(--navy))}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mstrip{display:flex;gap:3px;align-items:center;height:70px;margin-top:8px}
+.mstrip span{flex:1;border-radius:3px;min-width:6px}
+</style>
+<header><div class="w"><h1>Meu diário de <em>terapia</em></h1><p id="sub">Registre seu dia e envie para sua terapeuta</p><nav id="tabs"></nav></div></header>
+<main class="w" id="view"></main>
+<footer>Em crise? <b>Ligue 188</b> (CVV, 24 horas, gratuito) ou <b>192</b> (SAMU). Em perigo imediato, <b>190</b>. Avise também sua terapeuta.</footer>
+
+<script>
+{
+const K='paciente-tcc-dbt-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const br=s=>{if(!s)return'';const[a,b,c]=s.split('-');return c+'/'+b};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const enc=o=>'TCCDBT1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const MSIGNS=['Pensamentos acelerados','Falando mais que o normal','Menos necessidade de sono','Gastos ou compras impulsivas','Ideias de grandeza','Muitos projetos ao mesmo tempo','Irritabilidade ou brigas','Isolamento','Choro frequente','Sem prazer nas coisas','Cansaço extremo'];
+const KM={kind:'k',pid:'p',name:'n',ther:'t',card:'c',mood:'m',skills:'s',tasks:'tk',scales:'sc',instr:'in',wa:'w',ts:'z',sec:'se',impulses:'i',emotions:'e',behaviors:'b',other:'o',title:'ti',items:'it',opts:'op',min:'mi',meds:'md',menses:'mn',subst:'su',signs:'sg'},KR=Object.fromEntries(Object.entries(KM).map(([a,b])=>[b,a]));
+const kmap=(o,m)=>Array.isArray(o)?o.map(x=>kmap(x,m)):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[m[k]||k,kmap(v,m)])):o;
+function fat(o){if(!o||o.kind)return o;o=kmap(o,KR);if(o.kind!=='config')return o;o.v=1;if(o.card){o.card.sec=o.card.sec||{};o.card.impulses=o.card.impulses||[];o.card.behaviors=o.card.behaviors||[]}(o.tasks||[]).forEach(t=>{if(/^\d{6}$/.test(t.d||''))t.d='20'+t.d.slice(0,2)+'-'+t.d.slice(2,4)+'-'+t.d.slice(4)});if(o.mood&&!o.mood.signs)o.mood.signs=[...MSIGNS];o.scales=o.scales||[];o.tasks=o.tasks||[];o.skills=o.skills||[];return o}
+async function decAny(t){const m=String(t||'').match(/TCCDBT2\s*:\s*([A-Za-z0-9+/=\s]+)/i);if(!m)return fat(dec(t));try{let b=m[1].replace(/\s+/g,'');while(b.length%4)b+='=';const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const st=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return fat(JSON.parse(await new Response(st).text()))}catch(e){return null}}
+const dec=t=>{const s=String(t||'');const tryP=b=>{try{return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}};let m=s.match(/TCCDBT1\s*:\s*([A-Za-z0-9+/=]+)/i);let o=m&&tryP(m[1]);if(o)return o;m=s.match(/TCCDBT1\s*:\s*([A-Za-z0-9+/=\s]+)/i);return m?tryP(m[1].replace(/\s+/g,'')):null};
+const APP='https://claude.ai/artifact/F3ug7PtfCwJaJ28iuvJMUV';
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo'}catch(e){return'America/Sao_Paulo'}})();
+const gstamp=(d,t,add=0)=>{const[y,m,dd]=d.split('-').map(Number);const[h,mi]=t.split(':').map(Number);const x=new Date(y,m-1,dd,h,mi+add);return`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`};
+const ic=n=>`<i data-lucide="${n}" aria-hidden="true"></i>`;
+
+const SK=['Mindfulness','Tolerância ao mal-estar','Regulação emocional','Efetividade interpessoal'];
+const SKL=['Nem pensei nas habilidades','Pensei, mas não usei nem quis usar','Pensei, não usei, mas queria','Tentei, mas não consegui','Tentei, consegui, mas não ajudou','Tentei, consegui e ajudou','Usei sem esforço, mas não ajudou','Usei sem esforço e ajudou'];
+const LV={bad:[['#ece4d6','#a89f91'],['#dcefe3','#3aa57a'],['#f6efc9','#c9a21a'],['#fbe0c2','#e8833a'],['#f8cfc2','#e0603f'],['#f4bcbc','#d64550']],good:[['#ece4d6','#a89f91'],['#e3eff7','#7fb6dc'],['#d6ecf2','#4aa3c8'],['#d3eedf','#5bb98a'],['#c4e8d3','#3aa57a'],['#b4e0c6','#23784f']]};
+const SKC=['#ece4d6','#f4dcd6','#f6e6cf','#f6efc9','#e9efd2','#d3eedf','#dfeee8','#b4e0c6'];
+const DIST=[['Catastrofização','Imaginar o pior resultado possível'],['Leitura mental','Achar que sabe o que os outros pensam'],['Tudo ou nada','Ver as coisas só em extremos'],['Generalização','Um fato vira "sempre" ou "nunca"'],['Filtro mental','Olhar só para o negativo'],['Desqualificar o positivo','Achar que o bom "não conta"'],['Raciocínio emocional','"Sinto, logo é verdade"'],['Deveria','Regras rígidas sobre si ou os outros'],['Rotulação','Dar um rótulo a si mesmo(a)'],['Personalização','Achar que tudo é culpa sua'],['Previsão do futuro','Ter certeza de que vai dar errado']];
+const ML=[[3,'Muito acelerado(a)','Eufórico(a) ou irritado(a) demais, difícil de controlar','#d64550'],[2,'Acelerado(a)','Agitado(a), muitas ideias, precisando de menos sono','#e8833a'],[1,'Um pouco animado(a) ou agitado(a)','Mais energia e falante que o normal','#e5a823'],[0,'Estável','Como eu costumo ser','#3aa57a'],[-1,'Um pouco para baixo','Desanimado(a), mas fiz as coisas','#7fb6dc'],[-2,'Para baixo','Difícil fazer as coisas do dia','#4a7fc8'],[-3,'Muito para baixo','Quase não consegui funcionar','#2c3e9e']];
+const mCol=v=>(ML.find(x=>x[0]===v)||[0,'','','#a89f91'])[3];
+const OPT=['Nenhuma vez','Vários dias','Mais da metade dos dias','Quase todos os dias'];
+const SCALES={'PHQ-9':['Pouco interesse ou prazer em fazer as coisas','Sentir-se para baixo, deprimido(a) ou sem esperança','Dificuldade para pegar no sono, acordar à noite ou dormir demais','Sentir-se cansado(a) ou com pouca energia','Falta de apetite ou comer demais','Sentir-se mal consigo, achar que é um fracasso ou que decepcionou a família','Dificuldade para se concentrar, como ao ler ou ver TV','Lentidão para se mover ou falar que outros notaram, ou o contrário: agitação','Pensamentos de que seria melhor estar morto(a) ou de se ferir de algum modo'],
+ 'GAD-7':['Sentir-se nervoso(a), ansioso(a) ou muito tenso(a)','Não conseguir parar ou controlar as preocupações','Preocupar-se demais com coisas diferentes','Dificuldade para relaxar','Ficar tão agitado(a) que é difícil ficar parado(a)','Irritar-se ou chatear-se com facilidade','Sentir medo, como se algo terrível fosse acontecer']};
+/* ---------- cartão diário configurável (compartilhado) ---------- */
+const EMO_DEF=['Tristeza','Raiva','Medo','Vergonha','Culpa','Alegria'];
+const POS=['alegria','felicidade','calma','amor','orgulho','esperança','gratidão','alívio','tranquilidade','satisfação','entusiasmo','paz'];
+const EMOJI2={tristeza:'😢',raiva:'😠',medo:'😨',vergonha:'😳',culpa:'😔',alegria:'😊',felicidade:'😄',apatia:'😶',tédio:'🥱',inveja:'😒',ansiedade:'😰',solidão:'🥺',calma:'😌',amor:'🥰',nojo:'🤢',frustração:'😤',ciúme:'😒',orgulho:'😎',esperança:'🌱',gratidão:'🙏',alívio:'😮‍💨',angústia:'😣',desespero:'😩',irritação:'😤',saudade:'🥹',tranquilidade:'😌',vazio:'🫥',confusão:'😵‍💫'};
+const emoji=m=>EMOJI2[String(m).toLowerCase()]||'💭';
+const ECOL=['#4a90c8','#d64550','#8a63d2','#e8833a','#7a6a58','#3aa57a','#1f8a9e','#c9a21a'];
+const ecol=m=>({tristeza:'#4a90c8',raiva:'#d64550',medo:'#8a63d2',vergonha:'#e8833a',culpa:'#7a6a58',alegria:'#3aa57a'})[String(m).toLowerCase()]||ECOL[[...String(m)].reduce((a,c)=>a+c.charCodeAt(0),0)%ECOL.length];
+const isPos=m=>POS.includes(String(m).toLowerCase());
+const SLEEP=[['Excelente','😄','#3aa57a'],['Bom','🙂','#7cb342'],['Normal','😐','#e5a823'],['Mau','☹️','#e8833a'],['Horrível','😫','#d64550']];
+const CARD_SECS=[['imp','Impulsos'],['emo','Emoções'],['beh','Comportamentos'],['used','Habilidades usadas'],['skscale','Uso de habilidades DBT (0 a 7)'],['thoughts','Pensamentos'],['sleep','Sono'],['med','Medicação']];
+const newDraft=d=>({d,urges:{},acted:{},times:{},emo:{},beh:{},used:[],skills:{},thoughts:'',sleep:null,med:true,extra:[]});
+function emoList(c,dr){const l=[...(c.emotions||EMO_DEF)];[...(dr?.extra||[]),...Object.keys(dr?.emo||{})].forEach(k=>{if(k&&!l.some(x=>x.toLowerCase()===k.toLowerCase()))l.push(k)});return l}
+function cardForm(c,taught,dr){
+ const s=c.sec||{};
+ const S5=(g,k,val,sc)=>`<div class="seg">${[1,2,3,4,5].map(v=>`<button type="button" data-g="${g}" data-k="${esc(k)}" data-v="${v}" class="${val===v?'on':''}" aria-pressed="${val===v}" style="--lv:${LV[sc][v][0]};--lvs:${LV[sc][v][1]}">${v}</button>`).join('')}</div>`;
+ const act=(g,k,a,n,nk)=>`<div class="row" style="gap:6px;align-items:center"><span class="note">Agiu?</span><button type="button" data-g="${g}" data-k="${esc(k)}" data-v="1" class="yn${a===true?' on':''}" style="--lvs:#d64550">Sim</button><button type="button" data-g="${g}" data-k="${esc(k)}" data-v="0" class="yn${a===false?' on':''}" style="--lvs:#3aa57a">Não</button>${a?`<label class="row" style="margin:0;gap:6px;color:var(--ink)">Nº de vezes<input type="number" min="1" max="99" data-n="${nk}|${esc(k)}" value="${n||1}" style="width:5.5em"></label>`:''}</div>`;
+ let h='';
+ if(s.imp&&(c.impulses||[]).length)h+=`<h3>Impulsos <span class="note">intensidade de 1 a 5</span></h3>`+c.impulses.map(g=>`<div class="drow" style="--c:#d64550"><b>${esc(g)}</b>${S5('u',g,dr.urges[g],'bad')}${act('a',g,dr.acted[g],dr.times[g],'u')}</div>`).join('');
+ if(s.emo){h+=`<h3>Emoções <span class="note">intensidade de 1 a 5</span></h3>`+emoList(c,dr).map(m=>`<div class="drow" style="--c:${ecol(m)}"><b>${emoji(m)} ${esc(m)}</b>${S5('e',m,dr.emo[m],isPos(m)?'good':'bad')}</div>`).join('');
+  if(c.other!==false)h+=`<div class="row" style="margin:4px 0 8px;flex-wrap:nowrap"><input id="newEmo" placeholder="Outra emoção que senti" aria-label="Outra emoção"><button type="button" data-a="addEmo" style="flex:none">+ Adicionar</button></div>`}
+ if(s.beh&&(c.behaviors||[]).length)h+=`<h3>Comportamentos <span class="note">intensidade de 1 a 5</span></h3>`+c.behaviors.map(g=>{const b=dr.beh[g]||{};return`<div class="drow" style="--c:#8a63d2"><b>${esc(g)}</b>${S5('b',g,b.i,'bad')}${act('ba',g,b.a,b.n,'b')}</div>`}).join('');
+ if(s.used){const all=[...new Set([...(taught||[]),...dr.used])];h+=`<h3>Habilidades que usei</h3><div class="chips">${all.map(t=>`<button type="button" data-g="us" data-k="${esc(t)}" class="${dr.used.includes(t)?'on':''}">${dr.used.includes(t)?'✓ ':''}${esc(t)}</button>`).join('')||'<span class="note">Nenhuma habilidade ensinada ainda.</span>'}</div><div class="row" style="margin:8px 0;flex-wrap:nowrap"><input id="newSk" placeholder="Outra habilidade que usei" aria-label="Outra habilidade"><button type="button" data-a="addSk" style="flex:none">+ Adicionar</button></div>`}
+ if(s.skscale)h+=`<h3>Uso de habilidades DBT (0 a 7)</h3>`+SK.map((m,i)=>`<label>${m}<select data-sk="${i}" style="background:${SKC[dr.skills[m]??0]}">${SKL.map((l,v)=>`<option value="${v}"${(dr.skills[m]??0)===v?' selected':''}>${v} · ${l}</option>`).join('')}</select></label>`).join('');
+ if(s.thoughts)h+=`<h3>Pensamentos</h3><textarea id="cth" rows="3" placeholder="O que passou pela cabeça hoje?" aria-label="Pensamentos">${esc(dr.thoughts)}</textarea>`;
+ if(s.sleep)h+=`<h3>Sono</h3><div class="sleep">${SLEEP.map(([l,e,c],i)=>`<button type="button" data-g="sl" data-v="${i+1}" class="${dr.sleep===i+1?'on':''}" style="--c:${c}" aria-pressed="${dr.sleep===i+1}"><span>${e}</span>${l}</button>`).join('')}</div>`;
+ if(s.med)h+=`<label class="chk" style="margin-top:14px"><input type="checkbox" id="cmed"${dr.med!==false?' checked':''}> Tomei a medicação como foi prescrita (ou não uso)</label>`;
+ return h;
+}
+function cardRead(dr){if(!dr)return;const t=document.getElementById('cth');if(t)dr.thoughts=t.value;const m=document.getElementById('cmed');if(m)dr.med=m.checked;document.querySelectorAll('[data-sk]').forEach(e=>dr.skills[SK[+e.dataset.sk]]=+e.value);document.querySelectorAll('[data-n]').forEach(e=>{const i=e.dataset.n.indexOf('|'),g=e.dataset.n.slice(0,i),k=e.dataset.n.slice(i+1),n=Math.max(1,+e.value||1);if(g==='u')dr.times[k]=n;else{dr.beh[k]=dr.beh[k]||{};dr.beh[k].n=n}})}
+function cardClick(b,dr){const g=b.dataset.g,k=b.dataset.k,v=+b.dataset.v;
+ if(g==='u'){if(dr.urges[k]===v)delete dr.urges[k];else dr.urges[k]=v}
+ else if(g==='a'){const a=v===1;if(dr.acted[k]===a)delete dr.acted[k];else{dr.acted[k]=a;if(a&&!dr.times[k])dr.times[k]=1}}
+ else if(g==='e'){if(dr.emo[k]===v)delete dr.emo[k];else dr.emo[k]=v}
+ else if(g==='b'){dr.beh[k]=dr.beh[k]||{};dr.beh[k].i=dr.beh[k].i===v?undefined:v}
+ else if(g==='ba'){dr.beh[k]=dr.beh[k]||{};const a=v===1;if(dr.beh[k].a===a)delete dr.beh[k].a;else{dr.beh[k].a=a;if(a&&!dr.beh[k].n)dr.beh[k].n=1}}
+ else if(g==='sl')dr.sleep=dr.sleep===v?null:v;
+ else if(g==='us')dr.used=dr.used.includes(k)?dr.used.filter(x=>x!==k):[...dr.used,k];
+}
+function cardAdd(a,dr){cardRead(dr);if(a==='addEmo'){const n=(document.getElementById('newEmo')?.value||'').trim();if(n){dr.extra=[...(dr.extra||[]),n.charAt(0).toUpperCase()+n.slice(1)]}}else{const n=(document.getElementById('newSk')?.value||'').trim();if(n&&!dr.used.includes(n))dr.used=[...dr.used,n]}}
+function cardEntry(dr){const o=JSON.parse(JSON.stringify(dr));delete o.extra;delete o.pid;Object.keys(o.beh).forEach(k=>{const b=o.beh[k];if(b.i==null&&b.a==null)delete o.beh[k]});Object.keys(o.times).forEach(k=>{if(!o.acted[k])delete o.times[k]});return o}
+function cardView(e){
+ const ch=(t,bg,col='var(--ink)')=>`<span class="pill" style="background:${bg};color:${col}">${t}</span>`;
+ let h='';
+ const u=Object.keys(e.urges||{}).concat(Object.keys(e.acted||{}).filter(k=>!(k in (e.urges||{}))));
+ if(u.length)h+=`<div class="chips">${u.map(k=>{const v=e.urges?.[k];return ch(`${esc(k)} ${v!=null?v:''}${e.acted?.[k]?` · agiu${e.times?.[k]>1?' '+e.times[k]+'×':''}`:''}`,v?LV.bad[Math.min(5,v)][e.acted?.[k]?1:0]:'#ece4d6',e.acted?.[k]?'#fff':'var(--ink)')}).join('')}</div>`;
+ const em=Object.entries(e.emo||{}).filter(([,v])=>v>0);
+ if(em.length)h+=`<div class="chips" style="margin-top:6px">${em.map(([k,v])=>ch(`${emoji(k)} ${esc(k)} ${v}`,LV[isPos(k)?'good':'bad'][Math.min(5,v)][0])).join('')}</div>`;
+ const bh=Object.entries(e.beh||{});if(bh.length)h+=`<div class="chips" style="margin-top:6px">${bh.map(([k,b])=>ch(`${esc(k)} ${b.i??''}${b.a?` · agiu${b.n>1?' '+b.n+'×':''}`:''}`,'#ece0f7')).join('')}</div>`;
+ if(e.used?.length)h+=`<div class="chips" style="margin-top:6px">${e.used.map(k=>ch('✓ '+esc(k),'#d3eedf')).join('')}</div>`;
+ if(e.sleep)h+=`<p style="margin:8px 0 0">${SLEEP[e.sleep-1][1]} Sono ${SLEEP[e.sleep-1][0].toLowerCase()}</p>`;
+ if(e.thoughts||e.note)h+=`<p style="margin:8px 0 0;font-style:italic">“${esc(e.thoughts||e.note)}”</p>`;
+ return h||'<p class="note">Sem itens marcados.</p>';
+}
+
+const LIB0=[
+ {id:'mente-sabia',module:'Mindfulness',title:'Mente sábia',summary:'Integrar mente emocional e mente racional antes de agir.',steps:['Perceba qual mente está no comando: emocional, racional ou as duas.','Respire devagar e leve a atenção ao centro do corpo.','Pergunte a si: "o que a mente sábia faria agora?"','Espere a resposta surgir, sem forçar.']},
+ {id:'oque-como',module:'Mindfulness',title:'Habilidades "o quê" e "como"',summary:'Observar, descrever e participar; sem julgar, uma coisa de cada vez, com efetividade.',steps:['Observe: note sensações, pensamentos e emoções sem reagir.','Descreva: coloque em palavras só os fatos.','Participe: entre por inteiro na atividade.','Faça isso sem julgamentos, focando em uma coisa por vez e no que funciona.']},
+ {id:'stop',module:'Tolerância ao mal-estar',title:'STOP',summary:'Interromper o impulso antes de agir.',steps:['Pare: congele por um instante.','Dê um passo atrás: afaste-se da situação e respire.','Observe: o que acontece dentro e fora de você?','Prossiga com atenção: aja pensando nos seus objetivos.']},
+ {id:'tipp',module:'Tolerância ao mal-estar',title:'TIPP',summary:'Baixar rápido a ativação física em crises de emoção intensa.',steps:['Temperatura: água fria no rosto por 30 segundos.','Intenso exercício: 10 a 20 minutos de movimento vigoroso.','Respiração compassada: expire mais devagar do que inspira.','Relaxamento muscular: tense e solte cada grupo de músculos.']},
+ {id:'accepts',module:'Tolerância ao mal-estar',title:'ACCEPTS (distrair)',summary:'Distrair-se de forma saudável até a onda passar.',steps:['Atividades que prendam a atenção.','Contribuir: fazer algo por alguém.','Comparações que tragam perspectiva.','Emoções opostas: música, filme ou leitura que mudem o clima.','Afastar a situação mentalmente por um tempo.','Pensamentos: contar, ler, resolver um quebra-cabeça.','Sensações intensas e seguras, como gelo na mão ou banho frio.']},
+ {id:'pros-contras',module:'Tolerância ao mal-estar',title:'Prós e contras',summary:'Comparar agir pelo impulso com tolerar o desconforto.',steps:['Liste os prós e contras de agir pelo impulso.','Liste os prós e contras de resistir e tolerar.','Pense nas consequências de curto e de longo prazo.','Releia a lista quando o impulso vier.']},
+ {id:'aceitacao',module:'Tolerância ao mal-estar',title:'Aceitação radical',summary:'Aceitar a realidade como ela é, sem precisar aprovar.',steps:['Note quando está lutando contra a realidade ("não devia ser assim").','Lembre que a realidade é o que é, com causas.','Pratique aceitar com o corpo: postura aberta, mãos relaxadas.','Volte a escolher aceitar quantas vezes for preciso.']},
+ {id:'fatos',module:'Regulação emocional',title:'Verificar os fatos',summary:'Checar se a emoção e sua intensidade combinam com os fatos.',steps:['Qual emoção quero mudar?','Qual foi o evento? Descreva só os fatos.','Que interpretações estou fazendo? Há outras possíveis?','Estou supondo uma ameaça? Qual a chance real de acontecer?','A emoção e a intensidade combinam com os fatos?']},
+ {id:'acao-oposta',module:'Regulação emocional',title:'Ação oposta',summary:'Agir ao contrário do impulso quando a emoção não combina com os fatos.',steps:['Identifique a emoção e o impulso de ação.','Verifique se a emoção combina com os fatos.','Se não combina, faça o oposto do impulso.','Faça por inteiro: postura, voz e pensamentos.','Repita até a emoção diminuir.']},
+ {id:'please',module:'Regulação emocional',title:'PLEASE (cuidar do corpo)',summary:'Reduzir a vulnerabilidade emocional cuidando do corpo.',steps:['Trate doenças físicas e siga as orientações médicas.','Alimente-se de forma equilibrada.','Evite álcool e drogas que alteram o humor.','Durma de forma regular.','Faça exercício físico.']},
+ {id:'abc',module:'Regulação emocional',title:'ABC: acumular, construir, antecipar',summary:'Construir uma vida com mais emoções positivas e preparo.',steps:['Acumule experiências positivas todos os dias.','Construa domínio: faça algo que dê sensação de competência.','Antecipe: ensaie mentalmente como lidar com situações difíceis.']},
+ {id:'dear-man',module:'Efetividade interpessoal',title:'DEAR MAN',summary:'Pedir o que precisa ou dizer não de forma efetiva.',steps:['Descreva a situação com fatos.','Expresse o que sente e pensa.','Afirme claramente o que quer.','Reforce: mostre o lado bom para o outro.','Mantenha o foco, como um disco arranhado.','Aparente confiança na voz e na postura.','Negocie quando fizer sentido.']},
+ {id:'give',module:'Efetividade interpessoal',title:'GIVE (manter a relação)',summary:'Cuidar do vínculo durante uma conversa difícil.',steps:['Seja gentil: sem ataques, ameaças ou julgamentos.','Mostre interesse: escute de verdade.','Valide o ponto de vista do outro.','Use um jeito leve e tranquilo.']},
+ {id:'fast',module:'Efetividade interpessoal',title:'FAST (respeito próprio)',summary:'Manter o respeito por si mesmo(a) nas relações.',steps:['Seja justo(a) com o outro e consigo.','Sem pedidos de desculpa em excesso.','Fique fiel aos seus valores.','Seja sincero(a): sem mentir nem exagerar.']},
+ {id:'cadeia',module:'DBT',title:'Análise em cadeia',summary:'Entender passo a passo o que levou a um comportamento-alvo.',steps:['Descreva o comportamento-problema com detalhes.','Identifique as vulnerabilidades do dia.','Qual foi o evento desencadeante?','Liste os elos: pensamentos, emoções, sensações e ações.','Quais foram as consequências?','Em que elo uma habilidade poderia ter entrado?','Como reparar e prevenir na próxima vez?']},
+ {id:'modelo',module:'TCC',title:'Modelo cognitivo',summary:'Situação, pensamento, emoção, corpo e comportamento se influenciam.',steps:['Escolha uma situação recente.','O que pensou naquele momento?','O que sentiu? Com que intensidade?','O que notou no corpo?','O que fez em seguida?']},
+ {id:'distorcoes',module:'TCC',title:'Distorções cognitivas',summary:'Reconhecer armadilhas comuns do pensamento.',steps:['Catastrofização: imaginar o pior.','Leitura mental: supor o que o outro pensa.','Tudo ou nada: pensar em extremos.','Generalização: "sempre", "nunca".','Raciocínio emocional: "sinto, logo é verdade".','Deveria: regras rígidas.','Rotulação e personalização.']},
+ {id:'rpd',module:'TCC',title:'Registro de pensamentos (RPD)',summary:'Registrar e reavaliar pensamentos automáticos.',steps:['Anote a situação.','Anote o pensamento automático e quanto acredita nele.','Anote a emoção e a intensidade (0 a 100).','Identifique as distorções.','Escreva um pensamento alternativo com evidências.','Reavalie a intensidade da emoção.']},
+ {id:'evidencias',module:'TCC',title:'Exame de evidências',summary:'Testar um pensamento como um investigador.',steps:['Que evidências apoiam o pensamento?','Que evidências não o apoiam?','Existe outra explicação?','O que diria a um amigo nessa situação?','Qual a visão mais equilibrada?']},
+ {id:'experimento',module:'TCC',title:'Experimento comportamental',summary:'Testar uma previsão na prática.',steps:['Escreva a previsão e quanto acredita nela.','Planeje um teste seguro.','Faça o teste e registre o que aconteceu.','Compare com a previsão.','Que conclusão tira? Quanto acredita agora?']},
+ {id:'ativacao',module:'TCC',title:'Ativação comportamental',summary:'Agendar atividades de prazer e de domínio.',steps:['Registre as atividades do dia por alguns dias.','Avalie prazer e domínio de 0 a 10.','Agende atividades que tragam prazer ou domínio.','Comece pequeno e aumente aos poucos.']},
+ {id:'hierarquia',module:'TCC',title:'Hierarquia de exposição',summary:'Enfrentar situações temidas de forma gradual.',steps:['Liste situações evitadas.','Dê uma nota de ansiedade de 0 a 100 a cada uma.','Ordene da mais fácil à mais difícil.','Comece pelas notas mais baixas e fique até a ansiedade baixar.','Suba um degrau por vez.']},
+ {id:'respiracao',module:'TCC',title:'Respiração diafragmática',summary:'Acalmar o corpo com respiração lenta.',steps:['Mão na barriga, outra no peito.','Inspire pelo nariz em 4 tempos, enchendo a barriga.','Expire pela boca em 6 tempos.','Repita por 5 minutos.']},
+ {id:'problemas',module:'TCC',title:'Resolução de problemas',summary:'Organizar a busca de soluções.',steps:['Defina o problema de forma concreta.','Liste todas as soluções possíveis, sem julgar.','Avalie prós e contras de cada uma.','Escolha uma e planeje os passos.','Coloque em prática e avalie o resultado.']},
+ {id:'cartao',module:'TCC',title:'Cartão de enfrentamento',summary:'Lembrete curto para usar em momentos difíceis.',steps:['Escreva a situação difícil típica.','Escreva o pensamento alternativo mais útil.','Liste 2 ou 3 ações que ajudam.','Leve o cartão no celular ou na carteira.']}
+];
+
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{cfg:null,diary:[],tasks:{},rpd:[],scales:[],tab:'hoje'};S.mood=S.mood||[];S.skuse=S.skuse||[];['mood','diary','rpd','scales','skuse'].forEach(k=>(S[k]=S[k]||[]).forEach(x=>{if(!x.id)x.id=Math.random().toString(36).slice(2,10)}));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let day=today(),draft=null,rpdDraft=null,flash='',mday=today(),md=null;
+/* configuração do cartão: códigos antigos não tinham "card" */
+const card=()=>{const c=S.cfg||{};return c.card||{on:true,sec:{imp:true,emo:true,used:true,skscale:true,med:true},impulses:c.targets||[],emotions:['Tristeza','Raiva','Medo','Vergonha','Alegria'],behaviors:[],other:true}};
+const skl=()=>(S.cfg?.skills||[]).map(s=>s.title?s:LIB0.find(x=>x.id===s.id)).filter(Boolean);
+const taught=()=>skl().map(s=>s.title);
+
+function tabs(){const c=S.cfg;const on=c&&card().on;
+ const t=c?[...(c.mood?[['humor','Humor','activity']]:[]),...(on?[['hoje','Hoje','sun']]:[]),['jornada','Minha jornada','sprout'],['tarefas','Tarefas','square-check'],['rpd','Pensamentos','brain'],...(c.scales?.length?[['quest','Questionários','list-checks']]:[]),['hab','Habilidades','sparkles'],['enviar','Enviar','send'],['config','Código','key-round'],['ajuda','Como usar','circle-help']]:[['config','Começar','key-round'],['ajuda','Como usar','circle-help']];
+ if(!t.find(x=>x[0]===S.tab))S.tab=t[0][0];
+ $('#tabs').innerHTML=t.map(([k,l,i])=>`<button data-t="${k}" aria-selected="${S.tab===k}">${ic(i)}${l}</button>`).join('');
+ $('#sub').textContent=c?`Olá, ${c.name}! Seus registros vão para ${c.ther||'sua terapeuta'}.`:'Registre seu dia e envie para sua terapeuta';}
+function render(){tabs();$('#view').innerHTML=(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,jornada,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}}
+const unsent=()=>S.skuse.filter(x=>!x.sent).length+S.mood.filter(x=>!x.sent).length+S.diary.filter(x=>!x.sent).length+Object.values(S.tasks).filter(x=>!x.sent).length+S.rpd.filter(x=>!x.sent).length+S.scales.filter(x=>!x.sent).length;
+function streak(){let n=0;for(let i=0;i<7;i++)if(S.diary.some(x=>x.d===addDays(today(),-i)))n++;return n}
+
+const pending=()=>(S.cfg?.tasks||[]).filter(x=>S.tasks[x.id]?.status==null);
+function lembrete(){const t=S.remT||'20:00',pend=pending();
+ const url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Meu diário de terapia')}&dates=${gstamp(today(),t)}/${gstamp(today(),t,10)}&ctz=${encodeURIComponent(TZ)}&details=${encodeURIComponent('Hora de registrar meu dia'+(pend.length?' e fazer as tarefas: '+pend.map(x=>x.title).join('; '):'')+'.\n'+APP)}&recur=${encodeURIComponent('RRULE:FREQ=DAILY')}`;
+ return`<div class="card"><div class="rowx"><h3 style="margin:0">${ic('bell')} Lembrete diário no celular</h3></div><p class="note">Cria um evento que se repete todo dia na sua agenda do Google, com notificação no horário escolhido.</p>
+ <label style="max-width:200px">Horário<input type="time" id="remT" value="${t}"></label><a class="gbtn" href="${url}" target="_blank" rel="noopener">${ic('calendar-plus')}Criar lembrete na minha agenda</a></div>`}
+function humor(){
+ const M=S.cfg.mood,ex=S.mood.find(x=>x.d===mday);if(!md||md.d!==mday)md=ex?JSON.parse(JSON.stringify(ex)):{d:mday,m:null,signs:[]};
+ const seg=(k,opts)=>`<div class="seg2">${opts.map(([v,l,c])=>`<button type="button" data-mk="${k}" data-mv="${v}" class="${String(md[k]??'')===String(v)?'on':''}"${c?` style="--c:${c}"`:''}>${l}</button>`).join('')}</div>`;
+ const last=[...Array(14)].map((_,i)=>addDays(today(),i-13)).map(d=>S.mood.find(x=>x.d===d));
+ return`<div class="card"><div class="rowx"><h2 style="margin:0">Meu humor</h2><span class="pill" style="background:#efd56b">${last.filter(Boolean).length} de 14 dias</span></div>
+ <label style="margin-top:12px">Dia<input type="date" id="mday" value="${mday}" max="${today()}"></label>
+ ${ex?`<div class="rowx"><p class="note" style="margin:0">Você já registrou este dia. Pode corrigir e salvar de novo.</p>${delBtn('mood',ex.id)}</div>`:''}
+ <h3>Como esteve seu humor no geral?</h3><div class="mlv">${ML.map(([v,l,dsc,c])=>`<button type="button" data-mk="m" data-mv="${v}" class="${md.m===v?'on':''}" style="--c:${c}"><b style="background:${c}">${v>0?'+'+v:v}</b><span>${l}<small>${dsc}</small></span></button>`).join('')}</div>
+ <h3>Quantas horas você dormiu na última noite?</h3><input type="number" id="msleep" min="0" max="24" step="0.5" inputmode="decimal" value="${md.sleep??''}" placeholder="Ex.: 7" style="max-width:160px">
+ <h3>Irritabilidade</h3>${seg('irr',[[0,'Nenhuma'],[1,'Leve','#e5a823'],[2,'Moderada','#e8833a'],[3,'Intensa','#d64550']])}
+ <h3>Ansiedade</h3>${seg('anx',[[0,'Nenhuma'],[1,'Leve','#e5a823'],[2,'Moderada','#e8833a'],[3,'Intensa','#d64550']])}
+ <h3>Energia</h3>${seg('en',[[-2,'Muito baixa','#2c3e9e'],[-1,'Baixa','#4a7fc8'],[0,'Normal','#3aa57a'],[1,'Alta','#e5a823'],[2,'Muito alta','#e8833a']])}
+ ${M.meds?`<h3>Medicação de hoje</h3>${seg('med',[['all','Tomei toda','#3aa57a'],['part','Tomei em parte','#e5a823'],['none','Não tomei','#d64550']])}`:''}
+ ${(M.signs||[]).length?`<h3>Notou algum destes sinais hoje?</h3><div class="chips">${M.signs.map(g=>`<button type="button" data-msig="${esc(g)}" class="${(md.signs||[]).includes(g)?'on':''}">${esc(g)}</button>`).join('')}</div>`:''}
+ ${M.subst||M.menses?`<h3>Hoje</h3><div class="row">${M.subst?`<label class="chk" style="margin:0"><input type="checkbox" id="msub"${md.subst?' checked':''}> Usei álcool ou outras drogas</label>`:''}${M.menses?`<label class="chk" style="margin:0"><input type="checkbox" id="mmen"${md.menses?' checked':''}> Estou menstruada</label>`:''}</div>`:''}
+ <h3>Teve pensamentos de morte ou de se machucar hoje?</h3>${seg('death',[['false','Não','#3aa57a'],['true','Sim','#d64550']])}
+ ${md.death?'<div class="al" style="margin-top:10px"><b>Obrigado por contar.</b> Fale com sua terapeuta hoje. Se estiver em perigo agora, ligue 188 (CVV, 24h) ou 192 (SAMU), ou vá ao pronto-socorro mais próximo.</div>':''}
+ <label style="margin-top:14px">Aconteceu algo importante hoje? (opcional)<input id="mev" value="${esc(md.ev)}" placeholder="Ex.: briga no trabalho, viagem, mudei a dose"></label>
+ <button class="p" data-a="saveMood" style="margin-top:8px;width:100%">${ic('check')}Salvar o dia</button></div>
+ <div class="card"><h3 style="margin-top:0">Últimos 14 dias</h3><div class="mstrip">${last.map(e=>e?`<span title="${br(e.d)}" style="height:${e.m?Math.abs(e.m)*20+10:8}px;background:${mCol(e.m)};align-self:${e.m>0?'flex-start':e.m<0?'flex-end':'center'}"></span>`:'<span style="height:4px;background:var(--line)"></span>').join('')}</div><div class="scale" style="margin-top:4px"><span>${br(addDays(today(),-13))}</span><span>hoje</span></div><p class="note" style="margin-bottom:0">Para cima: acelerado. Para baixo: deprimido. Verde no meio: estável.</p></div>
+ ${lembrete()}`;
+}
+function readSu(){if(!suF||!$('#su_d'))return;suF.d=$('#su_d').value||today();suF.t=$('#su_t').value;suF.n=$('#su_n').value;suF.b=+$('#su_b').value;suF.a=+$('#su_a').value}
+function readMood(){if(!md||!$('#msleep'))return;const v=$('#msleep').value;md.sleep=v===''?null:+v;md.ev=$('#mev')?.value||'';if($('#msub'))md.subst=$('#msub').checked;if($('#mmen'))md.menses=$('#mmen').checked}
+function hoje(){
+ const ex=S.diary.find(x=>x.d===day);
+ if(!draft||draft.d!==day){draft=ex?{...newDraft(day),...JSON.parse(JSON.stringify(ex))}:newDraft(day);draft.times=draft.times||{};draft.beh=draft.beh||{};draft.used=draft.used||[];draft.skills=draft.skills||{};draft.extra=[]}
+ const pd=pending();
+ return`${pd.length?`<button class="pend" data-t="tarefas">${ic('list-todo')} Você tem ${pd.length} tarefa${pd.length>1?'s':''} pendente${pd.length>1?'s':''}<span>›</span></button>`:''}<div class="card"><div class="rowx"><h2 style="margin:0">Cartão diário</h2><span class="pill" style="background:#efd56b">${streak()} de 7 dias</span></div>
+ <label style="margin-top:12px">Dia<input type="date" id="dday" value="${day}" max="${today()}"></label>
+ ${ex?'<p class="note">Você já registrou este dia. Pode corrigir e salvar de novo.</p>':''}
+ ${cardForm(card(),taught(),draft)}
+ <button class="p" data-a="saveDay" style="margin-top:16px;width:100%">${ic('check')}Salvar o dia</button></div>
+ ${lembrete()}${S.diary.slice(-3).reverse().map(e=>`<div class="card"><div class="rowx"><b>${br(e.d)}</b><span class="row" style="gap:8px"><span class="note">${e.sent?'enviado':'ainda não enviado'}</span>${delBtn('diary',e.id)}</span></div><div style="margin-top:8px">${cardView(e)}</div></div>`).join('')}`;
+}
+function tarefas(){
+ const t=S.cfg.tasks||[];
+ if(!t.length)return'<div class="card"><h2>Tarefas de casa</h2><p>Sua terapeuta ainda não passou tarefas. Elas aparecem aqui quando ela enviar um novo acesso.</p></div>'+(card().on?'':lembrete());
+ return`<div class="card"><h2>Tarefas de casa</h2>${t.map(x=>{const s=S.tasks[x.id]||{};return`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(x.title)}</b>${x.d?` <span class="note">· passada em ${br(x.d)}</span>`:''}
+ <div class="seg" style="margin:8px 0">${[[1,'Fiz','#3aa57a'],[.5,'Fiz em parte','#e5a823'],[0,'Não fiz','#d64550']].map(([v,l,c])=>`<button type="button" data-task="${esc(x.id)}" data-v="${v}" class="${s.status===v?'on':''}" style="--lvs:${c}">${l}</button>`).join('')}</div>
+ <input data-tnote="${esc(x.id)}" value="${esc(s.note)}" placeholder="Comentário (opcional)" aria-label="Comentário"></div>`}).join('')}<p class="note">Cada toque salva na hora.</p></div>${card().on?'':lembrete()}`;
+}
+const thermo=(a,b)=>`<div class="thermo">${a!=null?`<i style="left:${a}%"></i><b style="left:${clamp(a,8,92)}%">${b!=null?'antes ':''}${a}%</b>`:''}${b!=null?`<i style="left:${b}%;background:var(--mid)"></i><b style="left:${clamp(b,8,92)}%;top:22px;background:var(--mid)">depois ${b}%</b>`:''}</div><div class="scale" style="${b!=null?'margin-top:30px':''}"><span>Calmo</span><span>Leve</span><span>Moderado</span><span>Elevado</span><span>Crítico</span></div>`;
+function rpd(){
+ rpdDraft=rpdDraft||{i0:70,i1:40,dist:[]};
+ return`<div class="card"><h2>Registro de pensamentos</h2><p class="note">Use quando sentir uma emoção forte. Escreva com calma, sem se julgar.</p>
+ <label>O que aconteceu? (situação)<input id="rs" value="${esc(rpdDraft.situ)}"></label>
+ <label>O que passou pela sua cabeça? (pensamento automático)<textarea id="rp" rows="2">${esc(rpdDraft.pens)}</textarea></label>
+ <label>Qual emoção sentiu?<input id="re" value="${esc(rpdDraft.emo)}" placeholder="Ex.: ansiedade, tristeza"></label>
+ <label>Intensidade da emoção agora: <b id="i0v">${rpdDraft.i0}%</b><input type="range" min="0" max="100" step="5" id="ri0" value="${rpdDraft.i0}"></label><div id="th0">${thermo(rpdDraft.i0)}</div>
+ <h3>Armadilhas do pensamento (toque nas que aparecem)</h3><div class="chips">${DIST.map(([d,x])=>`<button type="button" data-dist="${esc(d)}" class="${rpdDraft.dist.includes(d)?'on':''}" title="${esc(x)}">${esc(d)}</button>`).join('')}</div>
+ <p class="note">${DIST.map(([d,x])=>`<b>${esc(d)}</b>: ${esc(x)}`).join(' · ')}</p>
+ <label>Um pensamento mais equilibrado, com as evidências reais<textarea id="ra" rows="3">${esc(rpdDraft.alt)}</textarea></label>
+ <label>Intensidade depois de pensar assim: <b id="i1v">${rpdDraft.i1}%</b><input type="range" min="0" max="100" step="5" id="ri1" value="${rpdDraft.i1}"></label>
+ <button class="p" data-a="saveRpd">Salvar registro</button></div>
+ ${S.rpd.slice().reverse().map(x=>`<div class="card"><div class="rowx"><b>${br(x.d)} · ${esc(x.situ)}</b><span class="row" style="gap:8px"><span class="note">${x.sent?'enviado':'ainda não enviado'}</span>${delBtn('rpd',x.id)}</span></div><p style="margin:6px 0;font-style:italic">“${esc(x.pens)}”</p>${x.dist?.length?`<div class="chips">${x.dist.map(d=>`<span class="pill" style="background:#fbe3e1;color:#c8323f">${esc(d)}</span>`).join('')}</div>`:''}<p style="margin:8px 0">→ ${esc(x.alt)}</p>${thermo(x.i0,x.i1)}</div>`).join('')}`;
+}
+const QI=t=>{const X=S.cfg.instr?.[t];return SCALES[t]?{items:SCALES[t],opts:OPT,min:0,instr:'Nas últimas 2 semanas, com que frequência você foi incomodado(a) por:'}:X||null};
+function quest(){
+ return (S.cfg.scales||[]).filter(QI).map(t=>{const Q=QI(t),last=S.scales.filter(s=>s.type===t).pop();return`<div class="card"><h2>${t}</h2><p class="note">${esc(Q.instr)}</p>${last?`<div class="rowx"><p class="note" style="margin:0">Última resposta em ${br(last.d)}${last.sent?' (enviada)':''}.</p>${delBtn('scales',last.id)}</div>`:''}
+ <form data-scale="${t}">${Q.items.map((q,i)=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><p style="margin:0 0 6px">${i+1}. ${esc(q)}</p><div class="chips">${Q.opts.map((o,v)=>`<label class="chk" style="margin:0;border:1px solid var(--line);border-radius:99px;padding:6px 12px"><input type="radio" name="q${i}" value="${Q.min+v}" required style="width:18px;min-height:18px"> ${esc(o)}</label>`).join('')}</div></div>`).join('')}<button class="p" style="margin-top:12px">Salvar respostas</button></form></div>`}).join('');
+}
+let suF=null;
+const HELP=[[2,'Ajudou muito','#3aa57a'],[1,'Ajudou um pouco','#e5a823'],[0,'Não ajudou','#d64550']];
+function hab(){
+ const s=skl(),nowT=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+ const hist=S.skuse.slice().sort((a,b)=>(b.d+b.t)<(a.d+a.t)?-1:1);
+ const cnt=id=>S.skuse.filter(u=>u.sk===id&&u.d>addDays(today(),-7)).length;
+ const form=x=>{const f=suF;return`<div class="card" style="border:2px solid var(--mid);margin:10px 0 0"><h3 style="margin-top:0">Usei ${esc(x.title)}</h3>
+  <div class="row"><label style="flex:1 1 140px">Dia<input type="date" id="su_d" value="${f.d}" max="${today()}"></label><label style="flex:1 1 110px">Hora<input type="time" id="su_t" value="${f.t}"></label></div>
+  <label>Em que situação? (opcional)<input id="su_n" value="${esc(f.n)}" placeholder="Ex.: briga com minha mãe, ansiedade no trabalho"></label>
+  <label>Intensidade da emoção ANTES: <b id="su_bv">${f.b}</b> de 10<input type="range" id="su_b" min="0" max="10" value="${f.b}"></label>
+  <label>Intensidade DEPOIS: <b id="su_av">${f.a}</b> de 10<input type="range" id="su_a" min="0" max="10" value="${f.a}"></label>
+  <h3>Ajudou?</h3><div class="seg2">${HELP.map(([v,l,c])=>`<button type="button" data-suh="${v}" class="${f.h===v?'on':''}" style="--c:${c}">${l}</button>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="p" data-a="suSave" style="flex:1">${ic('check')}Salvar</button><button data-a="suX">Cancelar</button></div></div>`};
+ return`<div class="card"><h2>Habilidades que aprendi</h2><p class="note" style="margin-top:-4px">Usou uma habilidade? Toque em <b>Usei agora</b> e registre como foi. ${esc(S.cfg.ther||'Sua terapeuta')} vê quando você enviar.</p>${s.length?s.map(x=>`<details class="sk"${suF?.sk===x.id?' open':''}><summary>${esc(x.title)} <span class="note">· ${esc(x.module||'')}</span>${cnt(x.id)?` <span class="pill" style="background:#dff1e6;color:#1d5e3e">${cnt(x.id)}× nesta semana</span>`:''}</summary>${x.summary?`<p style="margin:8px 0 0">${esc(x.summary)}</p>`:''}<ol>${(x.steps||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+ ${suF?.sk===x.id?form(x):`<button class="p" data-su="${esc(x.id)}" style="margin-top:4px">${ic('circle-check')}Usei agora</button>`}</details>`).join(''):'<p>As habilidades ensinadas nas sessões aparecem aqui.</p>'}</div>
+ ${hist.length?`<div class="card"><h3 style="margin-top:0">Meu histórico</h3>${hist.slice(0,30).map(u=>{const x=s.find(k=>k.id===u.sk),hh=HELP.find(z=>z[0]===u.h);return`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="rowx"><b>${esc(x?.title||u.title||'Habilidade')}</b><span class="row" style="gap:8px"><span class="note">${br(u.d)} ${esc(u.t||'')}${u.sent?' · enviado':''}</span>${delBtn('skuse',u.id)}</span></div>
+  <div class="row" style="gap:6px;margin-top:4px">${hh?`<span class="pill" style="background:${hh[2]};color:#fff">${hh[1]}</span>`:''}${u.b!=null&&u.a!=null?`<span class="pill" style="background:var(--cream)">${u.b} → ${u.a} de 10</span>`:''}</div>${u.n?`<p class="note" style="margin:4px 0 0">${esc(u.n)}</p>`:''}</div>`}).join('')}</div>`:''}`;
+ void nowT;
+}
+let msg='',msgAll=false;
+function build(all){const pick=arr=>arr.filter(x=>all||!x.sent).map(({sent,...r})=>r);
+ const tasks=Object.entries(S.tasks).filter(([,x])=>all||!x.sent).map(([id,x])=>({id,status:x.status,note:x.note||'',d:x.d}));
+ const o={v:2,kind:'paciente',pid:S.cfg.pid,at:today(),skuse:pick(S.skuse),mood:pick(S.mood),diary:pick(S.diary),tasks,rpd:pick(S.rpd),scales:pick(S.scales)};
+ const n=o.skuse.length+o.mood.length+o.diary.length+o.tasks.length+o.rpd.length+o.scales.length;
+ msg=n?`Registros de ${S.cfg.name}: ${o.mood.length?o.mood.length+' dia(s) de humor, ':''}${o.skuse.length?o.skuse.length+' uso(s) de habilidade, ':''}${o.diary.length} dia(s) de diário, ${o.tasks.length} tarefa(s), ${o.rpd.length} registro(s) de pensamento, ${o.scales.length} questionário(s). Cole no app da terapeuta:\n${enc(o)}`:'';msgAll=all&&!!n}
+function markSent(){[S.skuse,S.mood,S.diary,S.rpd,S.scales].forEach(l=>l.forEach(x=>x.sent=true));Object.values(S.tasks).forEach(x=>x.sent=true);save()}
+function enviar(){
+ const n=unsent();if(!msgAll)build(false);
+ const wa=`https://wa.me/${S.cfg.wa||''}?text=`;
+ return`<div class="card"><h2>Enviar para ${esc(S.cfg.ther||'minha terapeuta')}</h2>
+ <p>${n?`Você tem <b>${n}</b> registro(s) para enviar.`:msgAll?'Pronto para reenviar tudo.':'Tudo já foi enviado. Obrigado!'}</p>
+ ${msg?`<a class="wa" href="${wa}${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-sent="1">${ic('send')}Enviar no WhatsApp</a><p class="note">Abre o WhatsApp com a mensagem pronta${S.cfg.wa?' na conversa com '+esc(S.cfg.ther||'sua terapeuta'):''}. É só tocar em enviar.</p>
+ <details><summary class="note">Não abriu? Copie e cole</summary><textarea id="msg" rows="4" readonly>${esc(msg)}</textarea><button data-a="copy">${ic('copy')}Copiar mensagem</button> <span id="cmsg" class="note"></span></details>`:''}
+ <button data-a="mkall" style="margin-top:10px">Reenviar tudo</button></div>`;
+}
+let linkCfg=null,delArm='';
+const delBtn=(k,id)=>`<button type="button" data-del="${k}" data-id="${esc(id)}" style="min-height:36px;font-size:13px;${delArm===k+id?'background:#d64550;color:#fff;border-color:#d64550':''}">${ic('trash-2')}${delArm===k+id?'Toque de novo para excluir':'Excluir'}</button>`;
+function fromHash(){const h=(location.hash||'').slice(1);if(!/^tccdbt1-/i.test(h))return;let b=h.slice(8).replace(/-a/g,'+').replace(/-b/g,'/');while(b.length%4)b+='=';const c=dec('TCCDBT1:'+b);if(!c||c.kind!=='config')return;if(c.ts&&S.cfgTs&&c.ts<=S.cfgTs)return;linkCfg=c}
+function linkCard(){const c=linkCfg,same=S.cfg&&S.cfg.pid===c.pid&&S.cfg.wa===c.wa;const w=String(c.wa||'');
+ return`<div class="card" style="border:2px solid var(--mid)"><h2>${S.cfg?'Atualização da sua terapeuta':'Bem-vindo(a)!'}</h2><p>${S.cfg?'Chegou uma atualização com o que foi combinado na sessão.':'Este link vai personalizar seu diário de terapia.'}</p>
+ <p class="note">De: <b>${esc(c.ther||'sua terapeuta')}</b>${w?` · WhatsApp terminado em ${esc(w.slice(-4))}`:''}${S.cfg&&!same?'<br><b style="color:var(--warn)">Atenção: este código é de outra terapeuta ou de outro cadastro. Só confirme se você reconhece.</b>':''}</p>
+ <button class="p" data-a="linkOk" style="width:100%">${ic('check')}${S.cfg?'Atualizar meu app':'Começar'}</button><button data-a="linkNo" style="width:100%;margin-top:8px">Agora não</button>
+ <p class="note" style="margin-bottom:0">Seus registros já salvos continuam aqui.</p></div>`}
+function jornada(){
+ const c=S.cfg,T=c.ther||'sua terapeuta',now=today(),ym=now.slice(0,7),MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+ym.slice(5)-1];
+ const tk=Object.entries(S.tasks).map(([id,v])=>({id,...v,title:(c.tasks||[]).find(x=>x.id===id)?.title||v.title||'Tarefa'})).filter(x=>x.status!=null);
+ const days=new Set([...S.mood.map(x=>x.d),...S.diary.map(x=>x.d),...S.rpd.map(x=>x.d),...S.scales.map(x=>x.d),...S.skuse.map(x=>x.d),...tk.map(x=>x.d)].filter(Boolean));
+ const dm=[...days].filter(d=>d.startsWith(ym)).length,nd=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate();
+ const cal=[...Array(nd)].map((_,i)=>{const d=ym+'-'+pad(i+1);return`<span title="${br(d)}" style="width:22px;height:22px;border-radius:7px;display:inline-grid;place-items:center;font-size:11px;${days.has(d)?'background:#3aa57a;color:#fff;font-weight:700':d>now?'background:transparent;color:var(--line)':'background:var(--cream);color:var(--mut)'}">${i+1}</span>`}).join('');
+ const by={};S.skuse.forEach(u=>{const k=u.title||(skl().find(x=>x.id===u.sk)||{}).title||'Habilidade';(by[k]=by[k]||[]).push(u)});
+ const skr=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([k,l])=>{const h=l.filter(u=>u.h>=1).length,dr=l.filter(u=>u.b!=null&&u.a!=null&&u.b>u.a),dd=dr.length?dr.reduce((s,u)=>s+(u.b-u.a),0)/dr.length:0;
+  return`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(k)}</b><br><span>Você usou <b>${l.length}×</b>${h?` e em <b>${h}</b> ${h===1?'vez ajudou':'vezes ajudou'}`:''}${dd?`. A emoção baixou em média <b>${String(Math.round(dd*10)/10).replace('.',',')} pontos</b>`:''}.</span></div>`}).join('');
+ const rp=S.rpd.filter(x=>x.i0!=null&&x.i1!=null),rd=rp.length?Math.round(rp.reduce((s,x)=>s+(x.i0-x.i1),0)/rp.length):0;
+ const done=tk.filter(x=>x.status===1).length,part=tk.filter(x=>x.status===.5).length;
+ const W=(c.wins||[]).map(w=>({t:w.wt,d:w.wd,ap:w.wap,b:w.wb,a:w.wa,m:w.wm})).sort((a,b)=>a.d<b.d?1:-1);
+ const ev=[...S.mood.map(x=>({d:x.d,i:'activity',t:'Registrou o humor do dia'})),...S.diary.map(x=>({d:x.d,i:'sun',t:'Preencheu o cartão diário'})),...S.rpd.map(x=>({d:x.d,i:'brain',t:`Reequilibrou um pensamento${x.i0!=null&&x.i1!=null&&x.i0>x.i1?`: de ${x.i0}% para ${x.i1}%`:''}`})),...S.skuse.map(u=>({d:u.d,i:'sparkles',t:`Usou ${u.title||'uma habilidade'}${u.h===2?': ajudou muito':u.h===1?': ajudou um pouco':''}`,hl:u.h===2})),...tk.filter(x=>x.status>0).map(x=>({d:x.d,i:'square-check',t:`${x.status===1?'Fez':'Fez em parte'} a tarefa: ${x.title}`})),...S.scales.map(x=>({d:x.d,i:'list-checks',t:`Respondeu o ${x.type}`})),...W.map(w=>({d:w.d,i:'trophy',t:'Conquista: '+w.t,hl:true}))].filter(e=>e.d).sort((a,b)=>a.d<b.d?1:-1).slice(0,30);
+ const any=days.size||W.length;
+ return`<div class="card"><h2>Minha jornada</h2><p class="note" style="margin-top:-4px">Tudo aqui foi feito por você. Cada registro é um passo de cuidado consigo.</p>
+ <div style="background:#e3f4e9;border-radius:16px;padding:14px;margin:8px 0"><b style="font-size:28px;color:#1d5e3e">${dm}</b> <b style="color:#1d5e3e">dia${dm===1?'':'s'} de cuidado em ${MES}</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:10px">${cal}</div><p class="note" style="margin:10px 0 0">Registrar um dia difícil também conta: é você prestando atenção em si.</p></div></div>
+ ${W.length?`<div class="card" style="background:#fff8e1;border-color:#f3d36b"><h3 style="margin-top:0">${ic('trophy')} Minhas conquistas</h3>${W.map(w=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(w.t)}</b> <span class="note">· ${w.ap?'por volta de ':''}${br(w.d)}</span>${w.b||w.a?`<p style="margin:4px 0 0"><span class="note">Antes:</span> ${esc(w.b||'—')}<br><span class="note">Agora:</span> <b style="color:#1d7a45">${esc(w.a||'—')}</b></p>`:''}${w.m?`<p style="margin:6px 0 0;font-style:italic">“${esc(w.m)}” <span class="note">— ${esc(T)}</span></p>`:''}</div>`).join('')}</div>`:''}
+ ${skr?`<div class="card"><h3 style="margin-top:0">${ic('sparkles')} Habilidades que funcionaram para mim</h3>${skr}</div>`:''}
+ ${done||part||rp.length||days.size?`<div class="card"><h3 style="margin-top:0">${ic('square-check')} O que eu já fiz</h3><div class="row" style="gap:10px">
+  ${[[days.size,'dias com registro'],[done,'tarefas feitas'],[part,'feitas em parte'],[rp.length,'pensamentos reequilibrados']].filter(([n])=>n).map(([n,l])=>`<div style="flex:1 1 120px;background:var(--cream);border-radius:14px;padding:12px"><b style="font-size:24px">${n}</b><br><span class="note">${l}</span></div>`).join('')}</div>
+  ${rd>0?`<p style="margin:10px 0 0">Quando você reequilibra um pensamento, a emoção cai em média <b>${rd} pontos</b> (de 0 a 100).</p>`:''}</div>`:''}
+ ${ev.length?`<div class="card"><h3 style="margin-top:0">${ic('calendar-days')} Minha linha do tempo</h3>${ev.map(e=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:${e.hl?'#e3f4e9':'var(--cream)'};color:${e.hl?'#1d5e3e':'var(--navy)'}">${ic(e.i)}</span><span><span class="note">${br(e.d)}</span><br>${esc(e.t)}</span></div>`).join('')}</div>`:''}
+ ${any?'':'<div class="card"><p style="margin:0">Sua jornada começa no primeiro registro. Que tal registrar como está hoje?</p></div>'}`;
+}
+function ajuda(){
+ const c=S.cfg||{},on=!!c.cfg||!!S.cfg,cd=S.cfg?card().on:true,mo=!!c.mood,q=(c.scales||[]).length,T=c.ther||'sua terapeuta';
+ const step=(n,icn,t,body,open)=>`<details class="sk"${open?' open':''}><summary><span class="pill" style="background:var(--navy);color:#fff;margin-right:6px">${n}</span>${ic(icn)} ${t}</summary><div style="margin-top:8px">${body}</div></details>`;
+ let n=0;const S_=[];
+ S_.push(step(++n,'key-round','Primeiro acesso',`<ol><li>Abra o link que ${esc(T)} mandou no WhatsApp.</li><li>Volte ao WhatsApp e copie a mensagem com o código (toque e segure na mensagem › Copiar).</li><li>No app, toque em <b>Começar</b> e depois em <b>Colar o código copiado</b>.</li><li>Pronto: o app fica com o seu nome e com o que foi combinado na terapia.</li></ol>`,!S.cfg));
+ S_.push(step(++n,'smartphone','Deixar o app na tela do celular',`<p style="margin:0 0 6px"><b>iPhone (Safari):</b> toque no botão de compartilhar (quadrado com seta) › <b>Adicionar à Tela de Início</b> › Adicionar.</p><p style="margin:0 0 6px"><b>Android (Chrome):</b> toque nos três pontinhos › <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).</p><p class="note" style="margin:0">Faça isso antes de colar o código e use sempre pelo ícone: em alguns celulares o ícone guarda os registros separados do navegador.</p>`));
+ if(mo)S_.push(step(++n,'activity','Registrar o humor (todo dia)',`<ol><li>Abra a aba <b>Humor</b>.</li><li>Escolha como esteve seu humor no geral, de −3 (muito para baixo) a +3 (muito acelerado). Verde, no meio, é estável.</li><li>Informe as horas de sono da última noite e marque irritabilidade, ansiedade e energia.</li>${c.mood?.meds?'<li>Marque se tomou a medicação.</li>':''}<li>Toque nos sinais que notou hoje, se houver.</li><li>Toque em <b>Salvar o dia</b>.</li></ol><p class="note" style="margin:0">Faça de preferência no mesmo horário, à noite. Esqueceu um dia? Escolha a data no campo “Dia” e registre depois.</p>`));
+ if(cd)S_.push(step(++n,'sun','Preencher o cartão diário',`<ol><li>Abra a aba <b>Hoje</b>.</li><li>Marque a intensidade dos impulsos e emoções do dia, de 0 a 5, e se agiu sobre eles.</li><li>Marque as habilidades que usou e como foi.</li><li>Toque em <b>Salvar o dia</b>.</li></ol><p class="note" style="margin:0">Não existe resposta certa: o importante é registrar como foi de verdade.</p>`));
+ S_.push(step(++n,'square-check','Marcar as tarefas de casa',`<p style="margin:0">Na aba <b>Tarefas</b>, toque em <b>Fiz</b>, <b>Fiz em parte</b> ou <b>Não fiz</b>. Se quiser, escreva um comentário: o que ajudou ou o que atrapalhou. Cada toque já salva.</p>`));
+ S_.push(step(++n,'brain','Registrar um pensamento',`<p style="margin:0">Use a aba <b>Pensamentos</b> quando sentir uma emoção forte: escreva o que aconteceu, o que passou pela cabeça e a emoção, marque a intensidade, veja as armadilhas do pensamento e tente escrever um pensamento mais equilibrado.</p>`));
+ if(q)S_.push(step(++n,'list-checks','Responder os questionários',`<p style="margin:0">Na aba <b>Questionários</b>, responda quando ${esc(T)} pedir. Escolha a opção que mais combina com você e toque em <b>Salvar respostas</b>.</p>`));
+ S_.push(step(++n,'sparkles','Rever as habilidades',`<p style="margin:0">Na aba <b>Habilidades</b> ficam os passos de tudo o que você aprendeu na terapia. Abra sempre que precisar lembrar.</p>`));
+ S_.push(step(++n,'send','Enviar para '+esc(T),`<ol><li>Abra a aba <b>Enviar</b>.</li><li>Toque em <b>Enviar no WhatsApp</b>: a conversa abre com a mensagem pronta.</li><li>Toque em enviar no WhatsApp.</li></ol><p class="note" style="margin:0">Combine com ${esc(T)} de quanto em quanto tempo enviar. Se não combinaram, envie pelo menos uma vez por semana e no dia da sessão.</p>`));
+ S_.push(step(++n,'refresh-cw','Quando chegar um código novo',`<p style="margin:0">Quando ${esc(T)} passar uma tarefa ou habilidade nova, ela manda um código novo no WhatsApp. Copie a mensagem, abra a aba <b>Código</b> e toque em <b>Colar o código copiado</b>. Seus registros continuam salvos.</p>`));
+ S_.push(step(++n,'pencil','Corrigir ou excluir',`<p style="margin:0">Para corrigir um dia, escolha a data no campo “Dia”, mude e salve de novo. Para apagar, toque em <b>Excluir</b> e depois toque de novo para confirmar. Se já tinha enviado, avise ${esc(T)}.</p>`));
+ S_.push(step(++n,'bell','Lembrete diário',`<p style="margin:0">Na aba ${mo?'<b>Humor</b>':cd?'<b>Hoje</b>':'<b>Tarefas</b>'}, escolha um horário em “Lembrete diário” e toque em <b>Criar lembrete na minha agenda</b>. O celular avisa todo dia.</p>`));
+ S_.push(step(++n,'lock','Privacidade',`<p style="margin:0">Seus registros ficam só neste celular. Nada vai para a internet: só chega a ${esc(T)} o que você enviar pelo WhatsApp. Se limpar os dados do navegador ou trocar de celular, o que não foi enviado se perde.</p>`));
+ return`<div class="card"><h2>Como usar o app</h2><p class="note" style="margin-top:-4px">Toque em cada passo para abrir.</p>${S_.join('')}</div>
+ <div class="al"><b>Em crise?</b> Este app não é um serviço de emergência e ${esc(T)} pode não ver sua mensagem na hora. Se estiver em perigo, ligue <b>188</b> (CVV, 24 horas, gratuito), <b>192</b> (SAMU) ou <b>190</b>, ou vá ao pronto-socorro mais próximo.</div>`;
+}
+function config(){
+ return`<div class="card"><h2>${S.cfg?'Atualizar código':'Começar'}</h2><p>Cole aqui o código que sua terapeuta enviou. Ele personaliza o app com seu cartão diário, tarefas e habilidades. Quando ela mandar um código novo, cole de novo: seus registros continuam salvos.</p>
+ <button type="button" data-a="paste" style="width:100%;margin-bottom:10px">${ic('clipboard-paste')}Colar o código copiado</button><label>Ou cole aqui<textarea id="code" rows="4" placeholder="TCCDBT2:..." autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></label><button class="p" data-a="cfg">Salvar código</button> <span id="cerr" class="note"></span></div>
+ <div class="card"><h3 style="margin-top:0">Privacidade</h3><p class="note" style="margin:0">Seus registros ficam só neste celular, neste navegador. Nada vai para a internet: você decide quando enviar pelo WhatsApp. Se limpar os dados do navegador ou trocar de aparelho, o que não foi enviado se perde.</p></div>`;
+}
+function readRpd(){if(!$('#rs'))return;Object.assign(rpdDraft,{situ:$('#rs').value,pens:$('#rp').value,emo:$('#re').value,alt:$('#ra').value,i0:+$('#ri0').value,i1:+$('#ri1').value})}
+const keep=()=>{const y=scrollY;render();scrollTo(0,y)};
+
+document.addEventListener('click',async e=>{
+ const ln=e.target.closest('a[data-sent]');if(ln){markSent();msgAll=false;setTimeout(()=>{flash='Enviado para o WhatsApp. Obrigado!';msg='';render()},800);return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){if(S.tab==='hab')readSu();if(S.tab==='humor')readMood();if(S.tab==='hoje')cardRead(draft);if(S.tab==='rpd')readRpd();S.tab=b.dataset.t;save();render();scrollTo(0,0);return}
+ if(b.dataset.mk){readMood();const k=b.dataset.mk;let v=b.dataset.mv;v=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;md[k]=md[k]===v&&k!=='m'&&k!=='death'?null:v;keep();return}
+ if(b.dataset.msig){readMood();const g=b.dataset.msig;md.signs=(md.signs||[]).includes(g)?md.signs.filter(x=>x!==g):[...(md.signs||[]),g];keep();return}
+ if(b.dataset.g){cardRead(draft);cardClick(b,draft);keep();return}
+ if(b.dataset.task!=null){const v=+b.dataset.v;const s=S.tasks[b.dataset.task]||{};S.tasks[b.dataset.task]={...s,status:s.status===v?null:v,d:today(),sent:false};save();keep();return}
+ if(b.dataset.dist){readRpd();const d=b.dataset.dist;rpdDraft.dist=rpdDraft.dist.includes(d)?rpdDraft.dist.filter(x=>x!==d):[...rpdDraft.dist,d];keep();return}
+ if(b.dataset.del){const k=b.dataset.del,id=b.dataset.id;if(delArm!==k+id){delArm=k+id;keep();return}const it=S[k].find(x=>x.id===id);S[k]=S[k].filter(x=>x.id!==id);delArm='';save();if(k==='mood')md=null;if(k==='diary')draft=null;flash=it?.sent?'Registro excluído deste celular. Ele já tinha sido enviado: avise sua terapeuta se quiser que ela apague também.':'Registro excluído.';render();return}
+ if(delArm){delArm=''}
+ const a=b.dataset.a;
+ if(a==='addEmo'||a==='addSk'){cardAdd(a,draft);keep();return}
+ if(a==='saveDay'){cardRead(draft);const o={...cardEntry(draft),id:S.diary.find(x=>x.d===draft.d)?.id||uid(),sent:false};S.diary=S.diary.filter(x=>x.d!==o.d);S.diary.push(o);S.diary.sort((x,y)=>x.d<y.d?-1:1);save();draft=null;flash='Dia salvo. Obrigado por registrar! Quando quiser, toque em Enviar.';render();scrollTo(0,0)}
+ if(b.dataset.su){const d=new Date();suF={sk:b.dataset.su,d:today(),t:pad(d.getHours())+':'+pad(d.getMinutes()),n:'',b:7,a:4,h:null};keep();return}
+ if(b.dataset.suh!=null){readSu();suF.h=+b.dataset.suh;keep();return}
+ if(a==='suX'){suF=null;keep();return}
+ if(a==='suSave'){readSu();if(suF.h==null){flash='Marque se a habilidade ajudou.';render();return}const x=skl().find(k=>k.id===suF.sk);S.skuse.push({id:uid(),sk:suF.sk,title:x?.title||'',d:suF.d||today(),t:suF.t||'',n:suF.n||'',b:suF.b,a:suF.a,h:suF.h,sent:false});suF=null;save();flash='Uso da habilidade registrado. Muito bem!';render();scrollTo(0,0);return}
+ if(a==='saveMood'){readMood();if(md.m==null){flash='Escolha como esteve seu humor no geral.';render();scrollTo(0,0);return}const o={...md,id:S.mood.find(x=>x.d===md.d)?.id||uid(),sent:false};S.mood=S.mood.filter(x=>x.d!==o.d);S.mood.push(o);S.mood.sort((x,y)=>x.d<y.d?-1:1);save();const dth=o.death;md=null;flash=dth?'Dia salvo. Lembre: fale com sua terapeuta hoje. Em perigo agora, ligue 188 ou 192.':'Dia salvo. Obrigado por registrar! Quando quiser, toque em Enviar.';render();scrollTo(0,0)}
+ if(a==='saveRpd'){readRpd();if(!rpdDraft.situ&&!rpdDraft.pens){flash='Escreva pelo menos a situação ou o pensamento.';render();return}S.rpd.push({id:uid(),d:today(),situ:rpdDraft.situ||'',pens:rpdDraft.pens||'',emo:rpdDraft.emo||'',i0:rpdDraft.i0,dist:rpdDraft.dist,alt:rpdDraft.alt||'',i1:rpdDraft.i1,sent:false});rpdDraft=null;save();flash='Registro salvo.';render();scrollTo(0,0)}
+ if(a==='mkall'){build(true);if(!msg)flash='Ainda não há registros.';render()}
+ if(a==='copy'){try{await navigator.clipboard.writeText(msg);markSent();msgAll=false;$('#cmsg').textContent='Copiado! Agora cole no WhatsApp.'}catch(err){$('#msg').select();$('#cmsg').textContent='Selecionei o texto: copie e cole no WhatsApp.'}}
+ if(a==='linkOk'&&linkCfg){S.cfg=linkCfg;S.cfgTs=linkCfg.ts||Date.now();linkCfg=null;S.tab=S.cfg.mood?'humor':card().on?'hoje':'tarefas';save();draft=null;md=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}flash='Pronto! Seu app foi atualizado.';render();scrollTo(0,0);return}
+ if(a==='linkNo'){linkCfg=null;render();return}
+ if(a==='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(err){}if(!t){$('#cerr').textContent='Não consegui ler a área de transferência. Toque e segure no campo abaixo e escolha Colar.';return}$('#code').value=t}
+ if(a==='cfg'||a==='paste'){const c=await decAny($('#code').value);if(!c||c.kind!=='config'){$('#cerr').textContent='Código inválido. Confira se copiou inteiro.';return}S.cfg=c;S.cfgTs=c.ts||S.cfgTs;S.tab=c.mood?'humor':card().on?'hoje':'tarefas';save();draft=null;flash='Pronto! Seu app está personalizado.';render()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='ri0'){$('#i0v').textContent=e.target.value+'%';$('#th0').innerHTML=thermo(+e.target.value)}
+ if(e.target.id==='ri1')$('#i1v').textContent=e.target.value+'%';
+ if(e.target.id==='remT'){S.remT=e.target.value||'20:00';save()}
+ if(e.target.id==='su_b')$('#su_bv').textContent=e.target.value;
+ if(e.target.id==='su_a')$('#su_av').textContent=e.target.value;
+ if(e.target.dataset.tnote){const id=e.target.dataset.tnote;S.tasks[id]={...(S.tasks[id]||{}),note:e.target.value,d:today(),sent:false};save()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='remT'){S.remT=e.target.value||'20:00';save();const y=scrollY;render();scrollTo(0,y);return}if(e.target.dataset.sk!=null)e.target.style.background=SKC[+e.target.value];if(e.target.id==='dday'){day=e.target.value||today();draft=null;render()}if(e.target.id==='mday'){mday=e.target.value||today();md=null;render()}});
+document.addEventListener('submit',e=>{e.preventDefault();const t=e.target.dataset.scale;if(!t)return;
+ const it=QI(t).items.map((_,i)=>+e.target.querySelector(`input[name=q${i}]:checked`).value);const total=it.reduce((a,b)=>a+b,0);
+ S.scales.push({id:uid(),d:today(),type:t,items:it,total,sent:false});save();
+ flash=SCALES[t]?`${t} salvo. Pontuação: ${total}. Converse sobre isso com sua terapeuta.`:`${t} salvo. Obrigado! Sua terapeuta vai ver o resultado.`;render();
+ if(t==='PHQ-9'&&it[8]>0)$('#view').insertAdjacentHTML('afterbegin','<div class="al"><b>Obrigado por contar como você está.</b> Você marcou que teve pensamentos de se ferir ou de que seria melhor estar morto(a). Fale com sua terapeuta hoje. Se estiver em perigo agora, ligue 188 (CVV, 24h) ou 192 (SAMU), ou vá ao pronto-socorro mais próximo.</div>');
+ scrollTo(0,0)});
+try{fromHash()}catch(e){}addEventListener('hashchange',()=>{try{fromHash();render()}catch(e){}});
+render();
+}
+</script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" onload="lucide.createIcons()"></script>
+</body>
+</html>
