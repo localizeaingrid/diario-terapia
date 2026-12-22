@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meu diário de terapia</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d1170"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Diário"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<meta name="claude:search" content="App para o paciente de psicoterapia TCC e DBT registrar no celular o cartão diário (impulsos, emoções com emoji, comportamentos, habilidades, pensamentos e sono), tarefas de casa, registros de pensamentos com termômetro e questionários, e enviar tudo à terapeuta pelo WhatsApp. Visual claro em tom de areia com detalhes em azul e cores por nível, parecido com um diário de humor ou cartão diário DBT.">
+<meta name="claude:search" content="App para o paciente de psicoterapia TCC e DBT registrar no celular o cartão diário (impulsos, emoções com emoji, comportamentos, habilidades, pensamentos e sono), tarefas de casa, registros de pensamentos com termômetro e questionários, e enviar tudo à terapeuta pelo WhatsApp. Visual claro em tom de areia com topo azul-marinho e cores por nível, parecido com um diário de humor ou cartão diário DBT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -87,6 +87,38 @@ footer b{color:var(--ink)}
 .chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .mstrip{display:flex;gap:3px;align-items:center;height:70px;margin-top:8px}
 .mstrip span{flex:1;border-radius:3px;min-width:6px}
+</style>
+<style>
+/* ---------- acabamento profissional ---------- */
+:root{--bg:#f4efe6;--pan:#fffdf9;--cream:#efe6d8;--line:#e6dccb;--ink:#1f2033;--mut:#655f70;--soft:#eaf0f8;--mid:#2f86b8;--sh:0 1px 2px rgba(40,30,15,.05),0 4px 14px rgba(40,30,15,.04)}
+body{line-height:1.5;-webkit-font-smoothing:antialiased}
+h2{font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.012em;line-height:1.2}
+h3{font-size:16px;line-height:1.3}
+.lucide{stroke-width:1.7}
+button{border-radius:12px;transition:background .15s,border-color .15s}
+button.p{box-shadow:0 1px 2px rgba(13,17,112,.25)}
+input,select,textarea{border-radius:12px;background:#fff;border-color:#dccfba}
+input[type=checkbox],input[type=radio]{accent-color:var(--navy)}
+label{font-weight:500}
+header{background:var(--navy);color:#fff;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 0}
+header h1{color:#fff;font-size:clamp(32px,8.5vw,40px)}header h1 em{color:var(--sky)}header p{color:#c9cfee}
+nav{gap:2px;margin:16px -16px 0;padding:0 10px}
+nav button,nav button[aria-selected=true]{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;color:#c9cfee;font-weight:500;font-size:15px;min-height:48px;padding:0 12px}
+nav button[aria-selected=true]{color:#fff;border-color:var(--sky);font-weight:700}
+nav button:focus-visible{outline-color:var(--sky);outline-offset:-3px}
+.card{border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.card h3 .lucide{vertical-align:-3px;color:var(--navy);margin-right:4px}
+.pill{border-radius:7px;font-size:12.5px;padding:3px 9px}
+.ok,.al{border-left-width:3px;border-radius:10px}
+.sk,.drow,.pzb,.mlv button,.sleep button{border-radius:12px}.drow{border-left-width:4px}
+.mlv button{border-width:1.5px}
+.chips button,.seg button{border-radius:9px}.chips button{font-weight:500}.chips button.on{font-weight:600}
+.gbtn,.wa{border-radius:12px;font-weight:600}.wa{font-size:17px}
+.pend{border-radius:12px;background:#fbf3d6;border-color:#ecd992}
+button[data-del]:not([style*="d64550"]){background:transparent;border-color:transparent;color:var(--mut)}
+.pzi{border-radius:10px;background:var(--soft)}
+footer{border-top:1px solid var(--line);padding-top:18px}
+@media(min-width:792px){nav{margin-inline:-12px;padding:0}}
 </style>
 <header><div class="w"><h1>Meu diário de <em>terapia</em></h1><p id="sub">Registre seu dia e envie para sua terapeuta</p><nav id="tabs"></nav></div></header>
 <main class="w" id="view"></main>
@@ -225,7 +257,7 @@ function tabs(){const c=S.cfg;const on=c&&card().on;
  $('#sub').textContent=c?`Olá, ${c.name}! Seus registros vão para ${c.ther||'sua terapeuta'}.`:'Registre seu dia e envie para sua terapeuta';}
 const NEWURL='https://localizeaingrid.github.io/diario-terapia/',MOVED=!/github\.io$/.test(location.hostname);
 function movedCard(){return`<div class="card" style="border:2px solid #e8833a;background:#fff4e8"><h2 style="margin-top:0">O app mudou de endereço</h2><ol style="margin:0 0 10px;padding-left:20px"><li>Se tiver registros não enviados, toque em <b>Enviar</b> e mande para sua terapeuta.</li><li>Abra o novo endereço e cole lá o código que ela enviar.</li></ol><a class="wa" style="background:var(--navy)" href="${NEWURL}" target="_blank" rel="noopener">${ic('external-link')}Abrir o novo endereço</a><p class="note" style="margin:8px 0 0">${NEWURL}</p></div>`}
-function render(){tabs();$('#view').innerHTML=(MOVED&&S.tab!=='enviar'?movedCard():'')+(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,pausa,jornada,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}}
+function render(){tabs();$('#view').innerHTML=(MOVED&&S.tab!=='enviar'?movedCard():'')+(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,pausa,jornada,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}const tb=$('#tabs [aria-selected=true]');if(tb)$('#tabs').scrollLeft=tb.offsetLeft-$('#tabs').offsetLeft-48}
 const unsent=()=>(S.pausa||[]).filter(x=>!x.sent).length+S.skuse.filter(x=>!x.sent).length+S.mood.filter(x=>!x.sent).length+S.diary.filter(x=>!x.sent).length+Object.values(S.tasks).filter(x=>!x.sent).length+S.rpd.filter(x=>!x.sent).length+S.scales.filter(x=>!x.sent).length;
 function streak(){let n=0;for(let i=0;i<7;i++)if(S.diary.some(x=>x.d===addDays(today(),-i)))n++;return n}
 
