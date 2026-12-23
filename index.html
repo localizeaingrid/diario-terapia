@@ -119,6 +119,16 @@ button[data-del]:not([style*="d64550"]){background:transparent;border-color:tran
 .pzi{border-radius:10px;background:var(--soft)}
 footer{border-top:1px solid var(--line);padding-top:18px}
 @media(min-width:792px){nav{margin-inline:-12px;padding:0}}
+/* retrospectiva do ano */
+.rv-h{background:var(--navy);color:#fff;border-radius:16px;padding:28px 22px;margin-bottom:14px}.rv-h>span{color:var(--sky);font-weight:600;font-size:14px}.rv-h h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:38px;line-height:1.05;letter-spacing:0;color:#fff;margin:8px 0 0;text-wrap:balance}.rv-h p{margin:14px 0 0;color:#e2e6f8}
+.rv-s h3{margin:0 0 12px;color:var(--hi)}.rv-s h3 .lucide{vertical-align:-3px;margin-right:4px}.rv-s .note{margin:10px 0 0}.rv .card{margin-bottom:14px}
+.rv-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}.rv-n b{display:block;font-size:32px;line-height:1.1;color:var(--hi);font-variant-numeric:tabular-nums}.rv-n span{font-size:14px;color:var(--mut)}
+.rv-m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end}.rv-m div{text-align:center;font-size:12px;color:var(--mut)}.rv-m small{display:block;font-size:12px;color:var(--ink);font-weight:600}.rv-m i{display:block;background:var(--navy);border-radius:4px 4px 0 0;margin:3px auto 4px;max-width:24px}
+.rv-w{padding:12px 0;border-top:1px solid var(--line)}.rv-w:first-of-type{border-top:0;padding-top:0}.rv-w>b{display:block;overflow-wrap:anywhere}.rv-w p{margin:6px 0 0}.rv-w>.note{margin:4px 0 0;display:block}
+.rv-b{display:grid;grid-template-columns:7.2em 1fr 2.8em;gap:8px;align-items:center;margin-top:8px;font-size:14px}.rv-b div{height:12px}.rv-b i{display:block;height:100%;border-radius:0 4px 4px 0}.rv-b>b{text-align:right;font-variant-numeric:tabular-nums}
+.rv-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rv-c ul{margin:6px 0 0;padding-left:18px}.rv-c li{margin-bottom:6px;overflow-wrap:anywhere}
+.rv-k{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.rv-k span{background:var(--soft);color:var(--hi);border-radius:7px;padding:4px 10px;font-size:14px;font-weight:600}.rv-s p{margin:6px 0 0}
+.rv-f{background:var(--cream)}.rv-f p{margin:0 0 10px;font-size:17px}
 </style>
 <header><div class="w"><h1>Meu diário de <em>terapia</em></h1><p id="sub">Registre seu dia e envie para sua terapeuta</p><nav id="tabs"></nav></div></header>
 <main class="w" id="view"></main>
@@ -251,13 +261,13 @@ const skl=()=>(S.cfg?.skills||[]).map(s=>s.title?s:LIB0.find(x=>x.id===s.id)).fi
 const taught=()=>skl().map(s=>s.title);
 
 function tabs(){const c=S.cfg;const on=c&&card().on;
- const t=c?[...(c.mood?[['humor','Humor','activity']]:[]),...(on?[['hoje','Hoje','sun']]:[]),...(pzOn().length?[['pausa','Pausa','flower-2']]:[]),['jornada','Minha jornada','sprout'],['tarefas','Tarefas','square-check'],['rpd','Pensamentos','brain'],...(c.scales?.length?[['quest','Questionários','list-checks']]:[]),['hab','Habilidades','sparkles'],['enviar','Enviar','send'],['config','Código','key-round'],['ajuda','Como usar','circle-help']]:[['config','Começar','key-round'],['ajuda','Como usar','circle-help']];
+ const t=c?[...(c.mood?[['humor','Humor','activity']]:[]),...(on?[['hoje','Hoje','sun']]:[]),...(pzOn().length?[['pausa','Pausa','flower-2']]:[]),['jornada','Minha jornada','sprout'],...(c.retro?[['retro','Retrospectiva','gift']]:[]),['tarefas','Tarefas','square-check'],['rpd','Pensamentos','brain'],...(c.scales?.length?[['quest','Questionários','list-checks']]:[]),['hab','Habilidades','sparkles'],['enviar','Enviar','send'],['config','Código','key-round'],['ajuda','Como usar','circle-help']]:[['config','Começar','key-round'],['ajuda','Como usar','circle-help']];
  if(!t.find(x=>x[0]===S.tab))S.tab=t[0][0];
  $('#tabs').innerHTML=t.map(([k,l,i])=>`<button data-t="${k}" aria-selected="${S.tab===k}">${ic(i)}${l}</button>`).join('');
  $('#sub').textContent=c?`Olá, ${c.name}! Seus registros vão para ${c.ther||'sua terapeuta'}.`:'Registre seu dia e envie para sua terapeuta';}
 const NEWURL='https://localizeaingrid.github.io/diario-terapia/',MOVED=!/github\.io$/.test(location.hostname);
 function movedCard(){return`<div class="card" style="border:2px solid #e8833a;background:#fff4e8"><h2 style="margin-top:0">O app mudou de endereço</h2><ol style="margin:0 0 10px;padding-left:20px"><li>Se tiver registros não enviados, toque em <b>Enviar</b> e mande para sua terapeuta.</li><li>Abra o novo endereço e cole lá o código que ela enviar.</li></ol><a class="wa" style="background:var(--navy)" href="${NEWURL}" target="_blank" rel="noopener">${ic('external-link')}Abrir o novo endereço</a><p class="note" style="margin:8px 0 0">${NEWURL}</p></div>`}
-function render(){tabs();$('#view').innerHTML=(MOVED&&S.tab!=='enviar'?movedCard():'')+(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,pausa,jornada,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}const tb=$('#tabs [aria-selected=true]');if(tb)$('#tabs').scrollLeft=tb.offsetLeft-$('#tabs').offsetLeft-48}
+function render(){tabs();$('#view').innerHTML=(MOVED&&S.tab!=='enviar'?movedCard():'')+(linkCfg?linkCard():'')+(flash?`<div class="ok">${esc(flash)}</div>`:'')+({humor,hoje,tarefas,rpd,quest,hab,pausa,jornada,retro,enviar,config,ajuda}[S.tab])();flash='';try{window.lucide?.createIcons()}catch(e){}const tb=$('#tabs [aria-selected=true]');if(tb)$('#tabs').scrollLeft=tb.offsetLeft-$('#tabs').offsetLeft-48}
 const unsent=()=>(S.pausa||[]).filter(x=>!x.sent).length+S.skuse.filter(x=>!x.sent).length+S.mood.filter(x=>!x.sent).length+S.diary.filter(x=>!x.sent).length+Object.values(S.tasks).filter(x=>!x.sent).length+S.rpd.filter(x=>!x.sent).length+S.scales.filter(x=>!x.sent).length;
 function streak(){let n=0;for(let i=0;i<7;i++)if(S.diary.some(x=>x.d===addDays(today(),-i)))n++;return n}
 
@@ -368,7 +378,7 @@ let linkCfg=null,delArm='';
 const delBtn=(k,id)=>`<button type="button" data-del="${k}" data-id="${esc(id)}" style="min-height:36px;font-size:13px;${delArm===k+id?'background:#d64550;color:#fff;border-color:#d64550':''}">${ic('trash-2')}${delArm===k+id?'Toque de novo para excluir':'Excluir'}</button>`;
 async function fromHash(){const h=(location.hash||'').slice(1);const m=h.match(/^tccdbt([12])-(.+)$/i);if(!m)return;let b=m[2].replace(/-a/g,'+').replace(/-b/g,'/');while(b.length%4)b+='=';const c=await decAny('TCCDBT'+m[1]+':'+b);if(!c||c.kind!=='config')return;if(c.ts&&S.cfgTs&&c.ts<=S.cfgTs){try{history.replaceState(null,'',location.pathname)}catch(e){}return}linkCfg=c;render()}
 function linkCard(){const c=linkCfg,same=S.cfg&&S.cfg.pid===c.pid&&S.cfg.wa===c.wa;const w=String(c.wa||'');
- return`<div class="card" style="border:2px solid var(--mid)"><h2>${S.cfg?'Atualização da sua terapeuta':'Bem-vindo(a)!'}</h2><p>${S.cfg?'Chegou uma atualização com o que foi combinado na sessão.':'Este link vai personalizar seu diário de terapia.'}</p>
+ return`<div class="card" style="border:2px solid var(--mid)"><h2>${S.cfg?'Atualização da sua terapeuta':'Bem-vindo(a)!'}</h2><p>${S.cfg?(c.retro&&JSON.stringify(c.retro)!==S.retroSeen?`Sua retrospectiva de ${esc(c.retro.ry)} chegou.`:'Chegou uma atualização com o que foi combinado na sessão.'):'Este link vai personalizar seu diário de terapia.'}</p>
  <p class="note">De: <b>${esc(c.ther||'sua terapeuta')}</b>${w?` · WhatsApp terminado em ${esc(w.slice(-4))}`:''}${S.cfg&&!same?'<br><b style="color:var(--warn)">Atenção: este código é de outra terapeuta ou de outro cadastro. Só confirme se você reconhece.</b>':''}</p>
  <button class="p" data-a="linkOk" style="width:100%">${ic('check')}${S.cfg?'Atualizar meu app':'Começar'}</button><button data-a="linkNo" style="width:100%;margin-top:8px">Agora não</button>
  <p class="note" style="margin-bottom:0">Seus registros já salvos continuam aqui.</p></div>`}
@@ -446,6 +456,25 @@ function pzCaixa(){S.caixa=S.caixa||{fr:[],mot:[],pes:[],mus:[]};const C=S.caixa
  ${sec('mot','Meus motivos para seguir em frente','Ex.: meus filhos, ver o mar de novo')}${sec('fr','Frases que me ajudam','Ex.: Isso também vai passar')}${sec('pes','Pessoas com quem posso falar','Nome',1)}${sec('mus','Músicas e vídeos que me fazem bem','Cole o link ou escreva o nome')}
  <div class="al"><b>Se estiver em perigo agora:</b> ligue <b>188</b> (CVV, 24 horas), <b>192</b> (SAMU) ou vá ao pronto-socorro. Avise também ${esc(T)}.</div>`}
 
+/* ---------- retrospectiva do ano (mesma tela nos dois apps) ---------- */
+function retroView(r,name,ther){
+ const f=v=>String(Math.round((+v||0)*10)/10).replace('.',','),one=String(name||'').trim().split(/\s+/)[0]||'',L=k=>Array.isArray(r[k])?r[k]:[];
+ const MX=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],rm=L('rm').map(v=>+v||0),top=Math.max(1,...rm);
+ const sec=(i,t,b)=>`<section class="card rv-s"><h3>${ic(i)} ${t}</h3>${b}</section>`;
+ const bar=(l,v,mn,mx,c)=>`<div class="rv-b"><span>${esc(l)}</span><div><i style="width:${Math.max(3,Math.min(100,((+v||0)-mn)/((mx-mn)||1)*100))}%;background:${c}"></i></div><b>${f(v)}</b></div>`;
+ return`<div class="rv"><section class="rv-h"><span>Retrospectiva ${esc(r.ry)}</span><h2>${one?esc(one)+', este':'Este'} foi o seu ano</h2>${r.ro?`<p>${esc(r.ro).replace(/\n/g,'<br>')}</p>`:''}</section>
+ ${L('rn').length?sec('footprints','O que você construiu',`<div class="rv-n">${L('rn').map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`):''}
+ ${rm.some(Boolean)?sec('calendar-days','Seus dias de cuidado, mês a mês',`<div class="rv-m">${rm.slice(0,12).map((v,i)=>`<div title="${MX[i]}: ${v} dia${v===1?'':'s'}"><small>${v||''}</small><i style="height:${v?Math.max(4,v/top*84):2}px;${v?'':'background:var(--line)'}"></i><span aria-label="${MX[i]}">${MX[i][0].toUpperCase()}</span></div>`).join('')}</div><p class="note">Dias com sessão ou com algum registro no app. Mês com menos dias também faz parte do caminho.</p>`):''}
+ ${L('rw').length?sec('trophy','Suas conquistas',L('rw').map(([t,d,b,a,m])=>`<div class="rv-w"><b>${esc(t)}</b>${d?`<span class="note">${esc(d)}</span>`:''}${b||a?`<p>${b?`<span class="note">Antes:</span> ${esc(b)}`:''}${b&&a?'<br>':''}${a?`<span class="note">Agora:</span> <b>${esc(a)}</b>`:''}</p>`:''}${m?`<p><i>“${esc(m)}”</i></p>`:''}</div>`).join('')):''}
+ ${L('rr').length?sec('trending-up','O que mudou',L('rr').map(([t,a,b,mn,mx,la,lb,s])=>`<div class="rv-w"><b>${esc(t)}</b>${bar(la||'No começo',a,+mn||0,+mx||1,'#a99f90')}${bar(lb||'Mais recente',b,+mn||0,+mx||1,'var(--navy)')}${s?`<span class="note">${esc(s)}</span>`:''}</div>`).join('')+'<p class="note">Os números são um retrato de alguns momentos, não uma nota. Altos e baixos fazem parte.</p>'):''}
+ ${L('ra').length||L('rb').length?sec('arrow-left-right','Antes e agora',`<div class="rv-c"><div><b>Antes</b><ul>${L('ra').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b>Agora</b><ul>${L('rb').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`):''}
+ ${L('rk').length||L('ru').length?sec('sparkles','Habilidades que agora são suas',`${L('rk').length?`<div class="rv-k">${L('rk').map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${L('ru').map(([t,n,h])=>`<p>Você usou <b>${esc(t)}</b> ${+n===1?'1 vez':esc(n)+' vezes'}${+h?` e ajudou em ${+h===+n&&+n>1?'todas':esc(h)}`:''}.</p>`).join('')}`):''}
+ ${r.rx?sec('sprout','Para o próximo ano',`<p style="margin:0">${esc(r.rx).replace(/\n/g,'<br>')}</p>`):''}
+ ${r.rf?`<section class="card rv-f"><p>${esc(r.rf).replace(/\n/g,'<br>')}</p>${ther?`<b>${esc(ther)}</b>`:''}</section>`:''}</div>`;
+}
+function retro(){return retroView(S.cfg.retro,S.cfg.name,S.cfg.ther)}
+/* retrospectiva nova abre primeiro, uma vez */
+function firstTab(){const r=S.cfg.retro,k=r?JSON.stringify(r):'';if(k&&k!==S.retroSeen){S.retroSeen=k;return'retro'}return S.cfg.mood?'humor':card().on?'hoje':'tarefas'}
 function jornada(){
  const c=S.cfg,T=c.ther||'sua terapeuta',now=today(),ym=now.slice(0,7),MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+ym.slice(5)-1];
  const tk=Object.entries(S.tasks).map(([id,v])=>({id,...v,title:(c.tasks||[]).find(x=>x.id===id)?.title||v.title||'Tarefa'})).filter(x=>x.status!=null);
@@ -460,7 +489,7 @@ function jornada(){
  const W=(c.wins||[]).map(w=>({t:w.wt,d:w.wd,ap:w.wap,b:w.wb,a:w.wa,m:w.wm})).sort((a,b)=>a.d<b.d?1:-1);
  const ev=[...S.mood.map(x=>({d:x.d,i:'activity',t:'Registrou o humor do dia'})),...S.diary.map(x=>({d:x.d,i:'sun',t:'Preencheu o cartão diário'})),...S.rpd.map(x=>({d:x.d,i:'brain',t:`Reequilibrou um pensamento${x.i0!=null&&x.i1!=null&&x.i0>x.i1?`: de ${x.i0}% para ${x.i1}%`:''}`})),...S.skuse.map(u=>({d:u.d,i:'sparkles',t:`Usou ${u.title||'uma habilidade'}${u.h===2?': ajudou muito':u.h===1?': ajudou um pouco':''}`,hl:u.h===2})),...tk.filter(x=>x.status>0).map(x=>({d:x.d,i:'square-check',t:`${x.status===1?'Fez':'Fez em parte'} a tarefa: ${x.title}`})),...S.scales.map(x=>({d:x.d,i:'list-checks',t:`Respondeu o ${x.type}`})),...(S.pausa||[]).map(x=>{const z=PZ.find(q=>q[0]===x.k);return{d:x.d,i:z?z[2]:'flower-2',t:`Fez uma pausa: ${z?z[1]:''}${x.b!=null&&x.a!=null&&x.b>x.a?` (de ${x.b} para ${x.a})`:''}`}}),...W.map(w=>({d:w.d,i:'trophy',t:'Conquista: '+w.t,hl:true}))].filter(e=>e.d).sort((a,b)=>a.d<b.d?1:-1).slice(0,30);
  const any=days.size||W.length;
- return`<div class="card"><h2>Minha jornada</h2><p class="note" style="margin-top:-4px">Tudo aqui foi feito por você. Cada registro é um passo de cuidado consigo.</p>
+ return`${c.retro?`<button class="p" data-t="retro" style="width:100%;min-height:56px;margin-bottom:14px">${ic('gift')}Ver minha retrospectiva de ${esc(c.retro.ry)}</button>`:''}<div class="card"><h2>Minha jornada</h2><p class="note" style="margin-top:-4px">Tudo aqui foi feito por você. Cada registro é um passo de cuidado consigo.</p>
  <div style="background:#e3f4e9;border-radius:16px;padding:14px;margin:8px 0"><b style="font-size:28px;color:#1d5e3e">${dm}</b> <b style="color:#1d5e3e">dia${dm===1?'':'s'} de cuidado em ${MES}</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:10px">${cal}</div><p class="note" style="margin:10px 0 0">Registrar um dia difícil também conta: é você prestando atenção em si.</p></div></div>
  ${W.length?`<div class="card" style="background:#fff8e1;border-color:#f3d36b"><h3 style="margin-top:0">${ic('trophy')} Minhas conquistas</h3>${W.map(w=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(w.t)}</b> <span class="note">· ${w.ap?'por volta de ':''}${br(w.d)}</span>${w.b||w.a?`<p style="margin:4px 0 0"><span class="note">Antes:</span> ${esc(w.b||'—')}<br><span class="note">Agora:</span> <b style="color:#1d7a45">${esc(w.a||'—')}</b></p>`:''}${w.m?`<p style="margin:6px 0 0;font-style:italic">“${esc(w.m)}” <span class="note">— ${esc(T)}</span></p>`:''}</div>`).join('')}</div>`:''}
  ${skr?`<div class="card"><h3 style="margin-top:0">${ic('sparkles')} Habilidades que funcionaram para mim</h3>${skr}</div>`:''}
@@ -547,10 +576,10 @@ document.addEventListener('click',async e=>{
  if(a==='saveRpd'){readRpd();if(!rpdDraft.situ&&!rpdDraft.pens){flash='Escreva pelo menos a situação ou o pensamento.';render();return}S.rpd.push({id:uid(),d:today(),situ:rpdDraft.situ||'',pens:rpdDraft.pens||'',emo:rpdDraft.emo||'',i0:rpdDraft.i0,dist:rpdDraft.dist,alt:rpdDraft.alt||'',i1:rpdDraft.i1,sent:false});rpdDraft=null;save();flash='Registro salvo.';render();scrollTo(0,0)}
  if(a==='mkall'){build(true);if(!msg)flash='Ainda não há registros.';render()}
  if(a==='copy'){try{await navigator.clipboard.writeText(msg);markSent();msgAll=false;$('#cmsg').textContent='Copiado! Agora cole no WhatsApp.'}catch(err){$('#msg').select();$('#cmsg').textContent='Selecionei o texto: copie e cole no WhatsApp.'}}
- if(a==='linkOk'&&linkCfg){S.cfg=linkCfg;S.cfgTs=linkCfg.ts||Date.now();linkCfg=null;S.tab=S.cfg.mood?'humor':card().on?'hoje':'tarefas';save();draft=null;md=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}flash='Pronto! Seu app foi atualizado.';render();scrollTo(0,0);return}
+ if(a==='linkOk'&&linkCfg){S.cfg=linkCfg;S.cfgTs=linkCfg.ts||Date.now();linkCfg=null;S.tab=firstTab();save();draft=null;md=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}flash='Pronto! Seu app foi atualizado.';render();scrollTo(0,0);return}
  if(a==='linkNo'){linkCfg=null;render();return}
  if(a==='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(err){}if(!t){$('#cerr').textContent='Não consegui ler a área de transferência. Toque e segure no campo abaixo e escolha Colar.';return}$('#code').value=t}
- if(a==='cfg'||a==='paste'){const c=await decAny($('#code').value);if(!c||c.kind!=='config'){$('#cerr').textContent='Código inválido. Confira se copiou inteiro.';return}S.cfg=c;S.cfgTs=c.ts||S.cfgTs;S.tab=c.mood?'humor':card().on?'hoje':'tarefas';save();draft=null;flash='Pronto! Seu app está personalizado.';render()}
+ if(a==='cfg'||a==='paste'){const c=await decAny($('#code').value);if(!c||c.kind!=='config'){$('#cerr').textContent='Código inválido. Confira se copiou inteiro.';return}S.cfg=c;S.cfgTs=c.ts||S.cfgTs;S.tab=firstTab();save();draft=null;flash='Pronto! Seu app está personalizado.';render()}
 });
 document.addEventListener('input',e=>{
  if(e.target.id==='ri0'){$('#i0v').textContent=e.target.value+'%';$('#th0').innerHTML=thermo(+e.target.value)}
